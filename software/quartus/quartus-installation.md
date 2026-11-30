@@ -12,7 +12,7 @@ These steps use Quartus Prime Lite 23.1.1 and Questa FPGA Starter Edition. If bo
 
 ## Install the software
 
-1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows), open **Individual Files** and download **Quartus Prime**, **Questa FPGA and Starter Editions**, and **MAX 10 FPGA device support** into the same folder.
+1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows), download **Quartus Prime** and **Questa FPGA and Starter Editions** under **Quartus Software**, then download **MAX 10 FPGA device support** under **Devices**. Save all three files in the same folder. If the direct page fails to load, open [Altera’s Quartus Prime page](https://www.altera.com/products/software-tools/quartus-prime), select **Go to Download** under **Lite Edition**, and choose **23.1.1** and **Windows**.
 2. Run `QuartusLiteSetup-23.1std.1.993-windows.exe` and follow the setup wizard. Leave the default installation directory selected or record the directory you choose.
 3. On the component selection screen, select **Quartus Prime Lite Edition (Free)**, **MAX 10 FPGA** under **Devices**, and **Questa FPGA Starter Edition**. Finish the installation.
 
