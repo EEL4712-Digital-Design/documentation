@@ -10,7 +10,7 @@ This site contains course documentation for EEL 4712 Digital Design at the Unive
 
 ## Initial Setup
 
-- [Install Questa FPGA Starter Edition]({% link software/questa/questa-installation.md %})
+- [Install Siemens QuestaSim]({% link software/questa/questa-installation.md %})
 - [Install Quartus Prime Lite]({% link software/quartus/quartus-installation.md %})
 - [Access the UF ECE Linux servers]({% link remote-access/ece-linux-server-access.md %})
 - [Learn Git and GitHub basics]({% link git-and-github/git-and-github.md %})

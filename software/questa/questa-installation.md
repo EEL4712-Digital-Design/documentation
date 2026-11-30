@@ -6,42 +6,47 @@ grand_parent: Software
 nav_order: 1
 ---
 
-# Install QuestaSim on Windows
+# Install QuestaSim
 
-EEL 4712 uses Questa FPGA Starter Edition to simulate SystemVerilog designs. The standalone Questa installer can be run independently of Quartus.
+Use Siemens QuestaSim 2026.2 to compile and simulate SystemVerilog designs for EEL 4712.
 
-## Install Questa FPGA Starter Edition
+## Get access to the installer
 
-1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows), download **Questa FPGA and Starter Editions** under **Quartus Software**. If the direct page fails to load, open [Altera’s Quartus Prime page](https://www.altera.com/products/software-tools/quartus-prime), select **Go to Download** under **Lite Edition**, and choose **23.1.1** and **Windows**.
-2. Run `QuestaSetup-23.1std.1.993-windows.exe`, select **Questa FPGA Starter Edition**, and finish the installation. Record the installation directory so you can find `vsim.exe` later.
+1. Open the [Siemens customer portal](https://customer.sw.siemens.com/en-US) and choose **Register for Support Center**.
+2. Register with your `@ufl.edu` email address. Enter **University of Florida** as your company and **Student** as your occupation.
+3. Wait for approval from the UF site administrator. After approval, sign in to the [Siemens Support Center](https://support.sw.siemens.com/en-US/). If the downloads are missing, use the support contact in your approval email.
+4. Open **Questa Simulation**, select release **2026.2**, and download the installer for your operating system. On Windows, choose the 64-bit installer.
 
-## Request a free Questa license
+## Install on Windows
 
-1. Sign in to the [Altera FPGA Self-Service Licensing Center](https://www.altera.com/sslc) and choose the option to sign up for an evaluation or free license.
-2. Select **Questa FPGA Starter Edition (SW-QUESTA)** and click **Next**.
-3. Choose an existing computer if its network adapter ID still matches your machine. To add a computer, select **New Computer**, enter a name, set the license type to **FIXED**, and set the computer type to **NIC ID**.
-4. In Windows Command Prompt, run `ipconfig /all`. Find the **Physical Address** for your physical Wi-Fi or Ethernet adapter and remove the hyphens. Enter those 12 hexadecimal characters as the **Primary Computer ID**.
-5. Click **Generate License**. Save the emailed `.dat` attachment in a permanent folder, such as `C:\intelFPGA_lite\licenses`.
+1. Run the downloaded executable and choose an installation directory. The default directory is fine.
+2. Accept the license agreement and finish the installation.
+3. When prompted, add the Questa executable directory to your `PATH` so you can run Questa tools from a terminal. You can also create a desktop shortcut.
 
-![The evaluation or no-cost license menu in the Self-Service Licensing Center](../quartus/images/license-menu.png)
+## Configure the UF floating license on Windows
 
-## Configure and verify the license
+1. In Start, search for **Edit the system environment variables** and open **Environment Variables**.
+2. Under **System variables**, create or edit `SALT_LICENSE_SERVER` and set it to `1717@ece-itop-licsvr.ece.ufl.edu`.
+3. Save the settings and restart Windows.
 
-1. In Windows Start, search for **Edit the system environment variables**, then click **Environment Variables**.
-2. Under **System variables**, add `LM_LICENSE_FILE` with the full path to the downloaded `.dat` file. If the variable already contains a license path, append the new path with a semicolon between entries.
-3. Restart Windows, then launch **Questa FPGA Starter Edition** from the Start menu. If Questa reports a licensing error, confirm that the path points to the license file and that the license was issued for your adapter's physical address.
-4. If `lmutil` is available, run `lmutil lmdiag` in Command Prompt to check which license is being used.
+When working off campus, connect to **GatorLink VPN** in Cisco Secure Client before launching QuestaSim. Sign in with your GatorLink credentials, approve the Duo prompt if requested, and stay connected while using the simulator.
+
+## Verify the installation
+
+Launch QuestaSim and check that it opens without a license error. To check that the command-line tools are available, open a new terminal and run:
+
+```text
+qrun -version
+```
+
+If the terminal cannot find `qrun`, check that the Questa executable directory is on your `PATH`. If Questa cannot check out a license, verify the license server setting, restart Windows if you just changed it, and check your connection to the UF network.
 
 ## Connect Quartus to Questa
 
-If you also want Quartus to launch QuestaSim, complete these steps after [installing Quartus]({% link software/quartus/quartus-installation.md %}).
+If you want Quartus to launch QuestaSim, open **Tools → Options → EDA Tool Options** in Quartus. In the **QuestaSim** row, select the directory containing `vsim.exe` in your Siemens installation and click **OK**.
 
-1. Open Quartus and select **Tools → Options → EDA Tool Options**.
-2. In the **QuestaSim** row, browse to the directory containing `vsim.exe`. For the installation shown here, that directory is `C:\intelFPGA_lite\23.1std\questa_fse\win64`.
-3. Click **OK** to save the path. For Lab 0, launch Questa independently to run the SystemVerilog testbench.
+## Simulate the Lab 0 design
 
-![Quartus EDA Tool Options with the QuestaSim executable directory configured](../quartus/images/eda-tool-options.png)
+Open the [QuestaSim simulation tutorial]({% link software/questa/questa-tutorial.md %}) and follow it with `SimpleLogic.sv` and `SimpleLogic_tb.sv` from the Lab 0 repository.
 
-Continue with the [functional simulation tutorial]({% link software/questa/questa-tutorial.md %}).
-
-Adapted from the Spring 2026 *Quartus and QuestaSim Installation* handout.
+Adapted from the [EEL 5721 QuestaSim installation guide](https://eel5721-reconfigurable-computing.github.io/documentation/software/questa/questa-installation.html).
