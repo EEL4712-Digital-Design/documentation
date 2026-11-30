@@ -76,8 +76,6 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
   <figcaption><strong>Figure 5.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
 </figure>
 
-*The Spring 2026 handout screenshot shows the Pin Planner layout using a project with more board signals. Use the node names from your Lab 0 project.*
-
 - **Node Name** is the port name or bus bit from `top_level.sv`. Match its spelling, case, and index exactly so Quartus applies the assignment to the intended signal.
 - **Direction** comes from the SystemVerilog port declaration. The `sw` bits are inputs and `leds[0]` is an output.
 - **Location** is the physical FPGA package pin to enter. **Fitter Location** reports the pin Quartus used during compilation. Enter your assignment in **Location**.
