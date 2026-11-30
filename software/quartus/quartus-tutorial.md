@@ -21,7 +21,10 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 3. Select **Empty project**. On **Add Files**, add both SystemVerilog files. To add them later, use **Project → Add/Remove Files in Project**. If needed, right-click `top_level.sv` in the **Files** tab of the Project Navigator and choose **Set as Top-Level Entity**.
 4. On **Family, Device & Board Settings**, open the **Board** tab, select **MAX 10 DE10 - Lite**, and clear **Create top-level design file**. The supplied wrapper connects the design to the board's switches and LEDs.
 
-![New Project Wizard board selection for MAX 10 DE10-Lite](images/board-selection.png)
+<figure>
+  <img src="images/board-selection.png" alt="New Project Wizard board selection for MAX 10 DE10-Lite">
+  <figcaption><strong>Figure 1.</strong> Select the MAX 10 DE10-Lite board in the New Project Wizard.</figcaption>
+</figure>
 
 ## Set up the EDA simulation tool
 
@@ -31,7 +34,10 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
 For an existing project, open **Assignments → Settings → EDA Tool Settings → Simulation** to update the tool and format.
 
-![Quartus New Project Wizard EDA Tool Settings showing the Simulation row](images/eda-simulation-settings.png)
+<figure>
+  <img src="images/eda-simulation-settings.png" alt="Quartus New Project Wizard EDA Tool Settings showing the Simulation row">
+  <figcaption><strong>Figure 2.</strong> Simulation settings in the New Project Wizard.</figcaption>
+</figure>
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. It shows VHDL in the Format(s) column. Select Verilog for this SystemVerilog lab.</strong></p>
 
@@ -39,7 +45,10 @@ For an existing project, open **Assignments → Settings → EDA Tool Settings �
 
 Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
 
-![Quartus window highlighting the Processing menu and the Compile Design task](images/compile-design.png)
+<figure>
+  <img src="images/compile-design.png" alt="Quartus window highlighting the Processing menu and the Compile Design task">
+  <figcaption><strong>Figure 3.</strong> Start compilation from the Processing menu or the Tasks pane.</figcaption>
+</figure>
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Files pane shows the old VHDL project. The current project uses SimpleLogic.sv and top_level.sv.</strong></p>
 
@@ -51,7 +60,7 @@ In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` 
 
 <figure>
   <div style="border: 2px dashed #888; padding: 3rem 1rem; text-align: center;">RTL Viewer screenshot placeholder</div>
-  <figcaption>Lab 0 design in the Quartus RTL Viewer</figcaption>
+  <figcaption><strong>Figure 4.</strong> Lab 0 design in the Quartus RTL Viewer.</figcaption>
 </figure>
 
 <p><strong style="color: #c62828;">Replace this placeholder with a Lab 0 RTL Viewer screenshot showing the <code>circuit</code> instance and its switch and LED connections.</strong></p>
@@ -62,7 +71,10 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
 
 Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
 
-![Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider](images/pin-planner-overview.png)
+<figure>
+  <img src="images/pin-planner-overview.png" alt="Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider">
+  <figcaption><strong>Figure 5.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
+</figure>
 
 *The Spring 2026 handout screenshot shows the Pin Planner layout using a project with more board signals. Use the node names from your Lab 0 project.*
 
@@ -71,7 +83,10 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
 - **Location** is the physical FPGA package pin to enter. **Fitter Location** reports the pin Quartus used during compilation. Enter your assignment in **Location**.
 - **I/O Standard** is the electrical signaling standard specified by the board manual.
 
-![Pin Planner close-up showing the Node Name, Direction, and Location columns for two highlighted push-button inputs](images/pin-planner.png)
+<figure>
+  <img src="images/pin-planner.png" alt="Pin Planner close-up showing the Node Name, Direction, and Location columns for two highlighted push-button inputs">
+  <figcaption><strong>Figure 6.</strong> The Node Name, Direction, and Location columns in Pin Planner.</figcaption>
+</figure>
 
 *The highlighted push-button rows show how to read the table. For Lab 0, find the `sw` and `leds` nodes listed below.*
 
@@ -95,13 +110,22 @@ After entering the assignments, recompile before programming so Quartus fits the
 2. In the new Quartus project, open **Tools → Tcl Scripts → Add to Project** and select the saved script.
 3. Select the script and click **Run**. Open **Pin Planner** to verify that the imported assignments match the active top-level ports. A name mismatch can leave a port without its intended pin.
 
-![Quartus Tools menu with Tcl Scripts highlighted](images/tools-tcl-scripts.png)
+<figure>
+  <img src="images/tools-tcl-scripts.png" alt="Quartus Tools menu with Tcl Scripts highlighted">
+  <figcaption><strong>Figure 7.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
+</figure>
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. The editor behind the Tools menu shows VHDL. Use a SystemVerilog project when recapturing the menu.</strong></p>
 
-![Quartus Tcl Scripts dialog with the Add to Project and Run controls](images/tcl-scripts.png)
+<figure>
+  <img src="images/tcl-scripts.png" alt="Quartus Tcl Scripts dialog with the Add to Project and Run controls">
+  <figcaption><strong>Figure 8.</strong> Add the pin assignment script to the project and run it.</figcaption>
+</figure>
 
-![Quartus confirmation dialog reporting that the Tcl script executed](images/tcl-script-executed.png)
+<figure>
+  <img src="images/tcl-script-executed.png" alt="Quartus confirmation dialog reporting that the Tcl script executed">
+  <figcaption><strong>Figure 9.</strong> Quartus confirms that the Tcl script ran.</figcaption>
+</figure>
 
 *After Quartus confirms that your script ran, check the imported assignments in Pin Planner.*
 
@@ -112,7 +136,10 @@ After entering the assignments, recompile before programming so Quartus fits the
 
    Open **Tools → Programmer** in Quartus. You can also click the **Programmer** toolbar icon or select **Program Device (Open Programmer)** in the Tasks pane.
 
-   ![Quartus showing three ways to open Programmer from the Tools menu, toolbar, and Tasks pane](images/open-programmer.png)
+   <figure>
+     <img src="images/open-programmer.png" alt="Quartus showing three ways to open Programmer from the Tools menu, toolbar, and Tasks pane">
+     <figcaption><strong>Figure 10.</strong> Open Programmer from the Tools menu, toolbar, or Tasks pane.</figcaption>
+   </figure>
 
    <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Project Navigator shows VHDL modules. Recapture the Programmer controls with the SystemVerilog project.</strong></p>
 
@@ -120,4 +147,7 @@ After entering the assignments, recompile before programming so Quartus fits the
 4. Use `output_files/Lab0.sof` for volatile JTAG programming. If the file is missing from the list, click **Add File** and select it. Check **Program/Configure**, click **Start**, and wait for progress to reach **100%**. A `.pof` targets nonvolatile configuration memory and can replace the factory design.
 5. Test the design using the [expected values from the QuestaSim tutorial]({% link software/questa/questa-tutorial.md %}#understanding-the-testbench). Start with SW0–SW3 down, then raise SW0, SW1, SW2, and SW3 in order, leaving each switch up. LEDR0 should be on, off, on, off, then on.
 
-![Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected](images/programmer.png)
+<figure>
+  <img src="images/programmer.png" alt="Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected">
+  <figcaption><strong>Figure 11.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
+</figure>
