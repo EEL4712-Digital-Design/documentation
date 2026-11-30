@@ -49,6 +49,13 @@ After the first successful compilation, open **Tools → Netlist Viewers → RTL
 
 In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`. Expand `circuit` to see the logic that drives `Z`.
 
+<figure>
+  <div style="border: 2px dashed #888; padding: 3rem 1rem; text-align: center;">RTL Viewer screenshot placeholder</div>
+  <figcaption>Lab 0 design in the Quartus RTL Viewer</figcaption>
+</figure>
+
+<p><strong style="color: #c62828;">Replace this placeholder with a Lab 0 RTL Viewer screenshot showing the <code>circuit</code> instance and its switch and LED connections.</strong></p>
+
 ## Assign the board pins
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.

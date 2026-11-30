@@ -10,7 +10,17 @@ nav_order: 1
 
 Install Quartus Prime Lite 23.1.1 with MAX 10 device support to compile designs and program the DE10-Lite.
 
-1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows), download **Quartus Prime** under **Quartus Software** and **MAX 10 FPGA device support** under **Devices**. Save both files in the same folder.
+1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows){: rel="noreferrer" referrerpolicy="no-referrer" }, select **Individual Files**, then download **Quartus Prime** under **Quartus Software** and **MAX 10 FPGA device support** under **Devices**. Save both files in the same folder.
+
+   <figure style="margin: 1rem 0;">
+     <div style="position: relative;">
+       <img src="images/quartus-windows-downloads.png" width="1770" height="1143" style="display: block; width: 100%; height: auto;" alt="Altera’s Individual Files tab, with red boxes around the Quartus Prime installer and MAX 10 FPGA device support download rows.">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 21.2% 4.1% 66.2%; border: 3px solid #d00000; pointer-events: none;"></span>
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 82% 4.1% 10%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
+     <figcaption>Download the two files outlined in red.</figcaption>
+   </figure>
+
 2. Run `QuartusLiteSetup-23.1std.1.993-windows.exe` and follow the setup wizard. Leave the default installation directory selected or record the directory you choose.
 3. On the component selection screen, select **Quartus Prime Lite Edition (Free)** and **MAX 10 FPGA** under **Devices**. Finish the installation.
 
