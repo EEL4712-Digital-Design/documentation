@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 535" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" role="img" aria-labelledby="title desc">
   <title id="title">Annotated Lab 0 SystemVerilog testbench</title>
   <desc id="desc">The SimpleLogic testbench declares signals, maps them to the device under test, initializes the inputs, raises each input 10 ns apart, and finishes at 50 ns.</desc>
   <defs>
@@ -6,8 +6,8 @@
       <path d="M0 0 L8 4 L0 8 Z" fill="#496587"/>
     </marker>
   </defs>
-  <rect width="940" height="535" rx="14" fill="#fff"/>
-  <rect x="12" y="12" width="602" height="511" rx="10" fill="#f4f7fb" stroke="#d3ddea"/>
+  <rect width="940" height="660" rx="14" fill="#fff"/>
+  <rect x="12" y="12" width="602" height="636" rx="10" fill="#f4f7fb" stroke="#d3ddea"/>
   <text x="30" y="44" fill="#193554" font-family="monospace" font-size="19" font-weight="bold">SimpleLogic_tb.sv</text>
   <path d="M12 57h602" stroke="#d3ddea"/>
   <g font-family="monospace" font-size="16" xml:space="preserve">
@@ -31,19 +31,29 @@
     <text x="45" y="332" text-anchor="end" fill="#546a82">11</text>
     <text x="62" y="332" fill="#142c46">        {A, B, C, D} = 4&#x27;b0000;</text>
     <text x="45" y="357" text-anchor="end" fill="#546a82">12</text>
-    <text x="62" y="357" fill="#142c46">        #10 A = 1&#x27;b1;</text>
+    <text x="62" y="357" fill="#142c46">        #10</text>
     <text x="45" y="382" text-anchor="end" fill="#546a82">13</text>
-    <text x="62" y="382" fill="#142c46">        #10 B = 1&#x27;b1;</text>
+    <text x="62" y="382" fill="#142c46">            A = 1&#x27;b1;</text>
     <text x="45" y="407" text-anchor="end" fill="#546a82">14</text>
-    <text x="62" y="407" fill="#142c46">        #10 C = 1&#x27;b1;</text>
+    <text x="62" y="407" fill="#142c46">        #10</text>
     <text x="45" y="432" text-anchor="end" fill="#546a82">15</text>
-    <text x="62" y="432" fill="#142c46">        #10 D = 1&#x27;b1;</text>
+    <text x="62" y="432" fill="#142c46">            B = 1&#x27;b1;</text>
     <text x="45" y="457" text-anchor="end" fill="#546a82">16</text>
-    <text x="62" y="457" fill="#142c46">        #10 $finish;</text>
+    <text x="62" y="457" fill="#142c46">        #10</text>
     <text x="45" y="482" text-anchor="end" fill="#546a82">17</text>
-    <text x="62" y="482" fill="#142c46">    end</text>
+    <text x="62" y="482" fill="#142c46">            C = 1&#x27;b1;</text>
     <text x="45" y="507" text-anchor="end" fill="#546a82">18</text>
-    <text x="62" y="507" fill="#142c46">endmodule</text>
+    <text x="62" y="507" fill="#142c46">        #10</text>
+    <text x="45" y="532" text-anchor="end" fill="#546a82">19</text>
+    <text x="62" y="532" fill="#142c46">            D = 1&#x27;b1;</text>
+    <text x="45" y="557" text-anchor="end" fill="#546a82">20</text>
+    <text x="62" y="557" fill="#142c46">        #10</text>
+    <text x="45" y="582" text-anchor="end" fill="#546a82">21</text>
+    <text x="62" y="582" fill="#142c46">            $finish;</text>
+    <text x="45" y="607" text-anchor="end" fill="#546a82">22</text>
+    <text x="62" y="607" fill="#142c46">    end</text>
+    <text x="45" y="632" text-anchor="end" fill="#546a82">23</text>
+    <text x="62" y="632" fill="#142c46">endmodule</text>
   </g>
   <path d="M646 177 H628 V201 H187" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
   <rect x="646" y="147" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
@@ -59,14 +69,14 @@
   <rect x="646" y="297" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
   <text x="658" y="317" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Set the initial inputs</text>
   <text x="658" y="337" fill="#233a55" font-family="sans-serif" font-size="14">All four inputs start at 0.</text>
-  <path d="M646 402 H628 V401 H274" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M646 402 H628 V426 H313" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
   <rect x="646" y="372" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
   <text x="658" y="392" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Apply stimulus every 10 ns</text>
   <text x="658" y="412" fill="#233a55" font-family="sans-serif" font-size="14">Set one more input high</text>
   <text x="658" y="429" fill="#233a55" font-family="sans-serif" font-size="14">at each delay.</text>
-  <path d="M646 477 H628 V451 H264" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <rect x="646" y="447" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
-  <text x="658" y="467" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">End the simulation</text>
-  <text x="658" y="487" fill="#233a55" font-family="sans-serif" font-size="14">The final delay lets you see</text>
-  <text x="658" y="504" fill="#233a55" font-family="sans-serif" font-size="14">the last result before $finish.</text>
+  <path d="M646 577 H628 V576 H285" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="547" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="567" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">End the simulation</text>
+  <text x="658" y="587" fill="#233a55" font-family="sans-serif" font-size="14">The final delay lets you see</text>
+  <text x="658" y="604" fill="#233a55" font-family="sans-serif" font-size="14">the last result before $finish.</text>
 </svg>

@@ -8,7 +8,9 @@ nav_order: 2
 
 # Compile and Program the DE10-Lite with Quartus
 
-In Lab 0, you will compile a SystemVerilog design, assign its signals to pins on the DE10-Lite, and load the compiled design onto the FPGA. Start with [Quartus Prime Lite and MAX 10 device support]({% link software/quartus/quartus-installation.md %}). Use the [QuestaSim tutorial]({% link software/questa/questa-tutorial.md %}) to verify the logic in simulation.
+In this tutorial, you’ll learn how to map the SystemVerilog design you simulated in QuestaSim onto the DE10-Lite FPGA board. You’ll assign the design’s signals to board pins, compile the design in Quartus, and program the FPGA.
+
+Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link software/quartus/quartus-installation.md %}) and complete the [QuestaSim simulation tutorial]({% link software/questa/questa-tutorial.md %}).
 
 ## Create the project
 
