@@ -51,17 +51,19 @@ Use [`SimpleLogic_tb.sv`](https://github.com/EEL4712-Digital-Design/lab0-main/bl
 
 ## Understanding the Testbench
 
-A testbench is used to apply input test signals to the **Unit Under Test
-(UUT)** and observe the resulting outputs.
+A testbench is used to apply input test signals to the **device under test
+(DUT)** and observe the resulting outputs.
 
 A typical SystemVerilog testbench must:
 
 -   Declare the input and output test signals.
 -   Instantiate the design being tested.
--   Map the testbench signals to the ports of the UUT.
+-   Map the testbench signals to the ports of the DUT.
 -   Apply values to the input signals.
 -   Wait between input changes so that the corresponding outputs can be
     observed.
+
+![Annotated SystemVerilog testbench showing signal declarations, DUT port mapping, input stimulus, and simulation finish](images/questa-systemverilog-testbench.svg)
 
 The testbench starts with all four inputs low. Each `#10` waits 10 ns before setting the next input high. The final delay lets you see the last output before `$finish` ends the run.
 
@@ -130,15 +132,7 @@ in the waveform:
 1.  Select the desired signals in the **Objects** window.
 2.  Drag them into the **Wave** window, or copy and paste them.
 
-For the tutorial example, the signals are:
-
-``` text
-A
-B
-C
-D
-Z
-```
+For this example, add inputs `A`, `B`, `C`, and `D` and output `Z` to the **Wave** window.
 
 ### Run the Simulation
 
@@ -149,8 +143,11 @@ Select:
 The waveform window will display the input and output signals over
 simulation time.
 
+![QuestaSim Wave window showing input and output traces over time](images/questa_waveform.png)
 
-Choose **Zoom Full** and compare `Z` with the expected values above.
+*The Wave window example uses a different testbench and time scale.*
+
+In Lab 0, choose **Zoom Full** and compare `Z` with the expected values above.
 
 Use the waveform tools to:
 

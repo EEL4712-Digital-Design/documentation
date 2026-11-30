@@ -23,7 +23,7 @@ In Lab 0, you will compile a SystemVerilog design, assign its signals to pins on
 
 ## Set up the EDA simulation tool
 
-1. If Quartus does not know where QuestaSim is installed, [set the simulator executable directory]({% link software/questa/questa-installation.md %}#connect-quartus-to-questa).
+1. If Quartus does not know where QuestaSim is installed, open **Tools → Options → EDA Tool Options** in Quartus. In the **QuestaSim** row, select the directory containing `vsim.exe` and click **OK**.
 2. On the wizard’s **EDA Tool Settings** page, find the **Simulation** row. Select **QuestaSim** for **Tool Name** and **Verilog** for **Format(s)**. This setting controls the Quartus-generated simulation output. Keep your design and testbench files as `.sv`.
 3. Leave **Run gate-level simulation automatically after compilation** unchecked. Click **Next**, review the summary, and click **Finish**. Run the Lab 0 functional simulation separately in QuestaSim.
 

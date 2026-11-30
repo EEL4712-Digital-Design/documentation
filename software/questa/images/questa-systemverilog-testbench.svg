@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 535" role="img" aria-labelledby="title desc">
+  <title id="title">Annotated Lab 0 SystemVerilog testbench</title>
+  <desc id="desc">The SimpleLogic testbench declares signals, maps them to the device under test, initializes the inputs, raises each input 10 ns apart, and finishes at 50 ns.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#496587"/>
+    </marker>
+  </defs>
+  <rect width="940" height="535" rx="14" fill="#fff"/>
+  <rect x="12" y="12" width="602" height="511" rx="10" fill="#f4f7fb" stroke="#d3ddea"/>
+  <text x="30" y="44" fill="#193554" font-family="monospace" font-size="19" font-weight="bold">SimpleLogic_tb.sv</text>
+  <path d="M12 57h602" stroke="#d3ddea"/>
+  <g font-family="monospace" font-size="16" xml:space="preserve">
+    <text x="45" y="82" text-anchor="end" fill="#546a82">1</text>
+    <text x="62" y="82" fill="#142c46">module SimpleLogic_tb;</text>
+    <text x="45" y="107" text-anchor="end" fill="#546a82">2</text>
+    <text x="62" y="107" fill="#142c46">    timeunit 1ns;</text>
+    <text x="45" y="132" text-anchor="end" fill="#546a82">3</text>
+    <text x="62" y="132" fill="#142c46">    timeprecision 1ps;</text>
+    <text x="45" y="157" text-anchor="end" fill="#546a82">4</text>
+    <text x="45" y="182" text-anchor="end" fill="#546a82">5</text>
+    <text x="62" y="182" fill="#142c46">    logic A, B, C, D;</text>
+    <text x="45" y="207" text-anchor="end" fill="#546a82">6</text>
+    <text x="62" y="207" fill="#142c46">    logic Z;</text>
+    <text x="45" y="232" text-anchor="end" fill="#546a82">7</text>
+    <text x="45" y="257" text-anchor="end" fill="#546a82">8</text>
+    <text x="62" y="257" fill="#142c46">    SimpleLogic dut (.A(A), .B(B), .C(C), .D(D), .Z(Z));</text>
+    <text x="45" y="282" text-anchor="end" fill="#546a82">9</text>
+    <text x="45" y="307" text-anchor="end" fill="#546a82">10</text>
+    <text x="62" y="307" fill="#142c46">    initial begin</text>
+    <text x="45" y="332" text-anchor="end" fill="#546a82">11</text>
+    <text x="62" y="332" fill="#142c46">        {A, B, C, D} = 4&#x27;b0000;</text>
+    <text x="45" y="357" text-anchor="end" fill="#546a82">12</text>
+    <text x="62" y="357" fill="#142c46">        #10 A = 1&#x27;b1;</text>
+    <text x="45" y="382" text-anchor="end" fill="#546a82">13</text>
+    <text x="62" y="382" fill="#142c46">        #10 B = 1&#x27;b1;</text>
+    <text x="45" y="407" text-anchor="end" fill="#546a82">14</text>
+    <text x="62" y="407" fill="#142c46">        #10 C = 1&#x27;b1;</text>
+    <text x="45" y="432" text-anchor="end" fill="#546a82">15</text>
+    <text x="62" y="432" fill="#142c46">        #10 D = 1&#x27;b1;</text>
+    <text x="45" y="457" text-anchor="end" fill="#546a82">16</text>
+    <text x="62" y="457" fill="#142c46">        #10 $finish;</text>
+    <text x="45" y="482" text-anchor="end" fill="#546a82">17</text>
+    <text x="62" y="482" fill="#142c46">    end</text>
+    <text x="45" y="507" text-anchor="end" fill="#546a82">18</text>
+    <text x="62" y="507" fill="#142c46">endmodule</text>
+  </g>
+  <path d="M646 177 H628 V201 H187" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="147" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="167" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Declare testbench signals</text>
+  <text x="658" y="187" fill="#233a55" font-family="sans-serif" font-size="14">A, B, C, and D drive the inputs.</text>
+  <text x="658" y="204" fill="#233a55" font-family="sans-serif" font-size="14">Z carries the result.</text>
+  <path d="M646 252 H628 V251 H611" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="222" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="242" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Connect the DUT</text>
+  <text x="658" y="262" fill="#233a55" font-family="sans-serif" font-size="14">Map each testbench signal to</text>
+  <text x="658" y="279" fill="#233a55" font-family="sans-serif" font-size="14">a port on SimpleLogic.</text>
+  <path d="M646 327 H628 V326 H370" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="297" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="317" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Set the initial inputs</text>
+  <text x="658" y="337" fill="#233a55" font-family="sans-serif" font-size="14">All four inputs start at 0.</text>
+  <path d="M646 402 H628 V401 H274" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="372" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="392" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">Apply stimulus every 10 ns</text>
+  <text x="658" y="412" fill="#233a55" font-family="sans-serif" font-size="14">Set one more input high</text>
+  <text x="658" y="429" fill="#233a55" font-family="sans-serif" font-size="14">at each delay.</text>
+  <path d="M646 477 H628 V451 H264" fill="none" stroke="#496587" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="646" y="447" width="282" height="68" rx="8" fill="#eaf2fc" stroke="#b4c9e3"/>
+  <text x="658" y="467" fill="#193554" font-family="sans-serif" font-size="16" font-weight="bold">End the simulation</text>
+  <text x="658" y="487" fill="#233a55" font-family="sans-serif" font-size="14">The final delay lets you see</text>
+  <text x="658" y="504" fill="#233a55" font-family="sans-serif" font-size="14">the last result before $finish.</text>
+</svg>
