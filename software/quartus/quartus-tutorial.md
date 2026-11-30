@@ -43,6 +43,12 @@ Select **Processing → Start Compilation**. Review **Compilation Report → Flo
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Files pane shows the old VHDL project. The current project uses SimpleLogic.sv and top_level.sv.</strong></p>
 
+## View the design in RTL Viewer
+
+After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
+
+In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`. Expand `circuit` to see the logic that drives `Z`.
+
 ## Assign the board pins
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.
