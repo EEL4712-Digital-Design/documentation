@@ -18,36 +18,56 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
 1. Use [SimpleLogic.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/SimpleLogic.sv) and [top_level.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/top_level.sv) from your Lab 0 repository. Keep them in a lab folder such as `C:\Digital_Design\Lab0`.
 2. Open Quartus Prime Lite and select **File → New Project Wizard**. Use the lab folder as the working directory, `Lab0` as the project name, and `top_level` as the top-level entity.
-3. Select **Empty project**. On **Add Files**, add both SystemVerilog files. To add them later, use **Project → Add/Remove Files in Project**. If needed, right-click `top_level.sv` in the **Files** tab of the Project Navigator and choose **Set as Top-Level Entity**.
+
+   <figure>
+     <img src="images/quartus-project-directory.png" alt="Quartus New Project Wizard showing the Lab0 project and top_level entity">
+     <figcaption><strong>Figure 1.</strong> Set the project directory, project name, and top-level entity.</figcaption>
+   </figure>
+
+3. Select **Empty project**. On **Add Files**, add `SimpleLogic.sv` and `top_level.sv`. If you need to set the file type manually, choose **SystemVerilog HDL File** for both files. To add them later, use **Project → Add/Remove Files in Project**.
+
+   <figure>
+     <img src="images/quartus-add-systemverilog-files.png" alt="Quartus Add Files page listing top_level.sv and SimpleLogic.sv as SystemVerilog HDL File">
+     <figcaption><strong>Figure 2.</strong> Add both source files as SystemVerilog HDL files.</figcaption>
+   </figure>
+
 4. On **Family, Device & Board Settings**, open the **Board** tab, select **MAX 10 DE10 - Lite**, and clear **Create top-level design file**. The supplied wrapper connects the design to the board's switches and LEDs.
 
 <figure>
-  <img src="images/board-selection.png" alt="New Project Wizard board selection for MAX 10 DE10-Lite">
-  <figcaption><strong>Figure 1.</strong> Select the MAX 10 DE10-Lite board in the New Project Wizard.</figcaption>
+  <div style="position: relative;">
+    <img src="images/board-selection.png" width="792" height="645" style="display: block; width: 100%; height: auto;" alt="MAX 10 DE10-Lite board settings with Create top-level design file unchecked">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 78.8% 75% 17.2% 2.4%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
+  <figcaption><strong>Figure 3.</strong> Select the MAX 10 DE10-Lite board and leave Create top-level design file unchecked.</figcaption>
 </figure>
 
 ## Set up the EDA simulation tool
 
 1. If Quartus does not know where QuestaSim is installed, open **Tools → Options → EDA Tool Options** in Quartus. In the **QuestaSim** row, select the directory containing `vsim.exe` and click **OK**.
-2. On the wizard’s **EDA Tool Settings** page, find the **Simulation** row. Select **QuestaSim** for **Tool Name** and **Verilog** for **Format(s)**. This setting controls the Quartus-generated simulation output. Keep your design and testbench files as `.sv`.
+2. On the wizard’s **EDA Tool Settings** page, find the **Simulation** row. Select **QuestaSim** for **Tool Name** and **SystemVerilog HDL** for **Format(s)**. This setting controls the Quartus-generated simulation output. Keep your design and testbench files as `.sv`.
 3. Leave **Run gate-level simulation automatically after compilation** unchecked. Click **Next**, review the summary, and click **Finish**. Run the Lab 0 functional simulation separately in QuestaSim.
 
 For an existing project, open **Assignments → Settings → EDA Tool Settings → Simulation** to update the tool and format.
 
 <figure>
-  <img src="images/eda-simulation-settings.png" alt="Quartus New Project Wizard EDA Tool Settings showing the Simulation row">
-  <figcaption><strong>Figure 2.</strong> Simulation settings in the New Project Wizard.</figcaption>
+  <img src="images/eda-simulation-settings.png" alt="Quartus EDA Tool Settings with QuestaSim and SystemVerilog HDL selected in the Simulation row">
+  <figcaption><strong>Figure 4.</strong> Select QuestaSim and SystemVerilog HDL in the Simulation row.</figcaption>
 </figure>
 
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. It shows VHDL in the Format(s) column. Select Verilog for this SystemVerilog lab.</strong></p>
-
 ## Compile the design
+
+In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and choose **Set as Top-Level Entity**.
+
+<figure>
+  <img src="images/quartus-set-top-level-entity.png" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command visible in the context menu">
+  <figcaption><strong>Figure 5.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
+</figure>
 
 Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
 
 <figure>
   <img src="images/compile-design.png" alt="Quartus window highlighting the Processing menu and the Compile Design task">
-  <figcaption><strong>Figure 3.</strong> Start compilation from the Processing menu or the Tasks pane.</figcaption>
+  <figcaption><strong>Figure 6.</strong> Start compilation from the Processing menu or the Tasks pane.</figcaption>
 </figure>
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Files pane shows the old VHDL project. The current project uses SimpleLogic.sv and top_level.sv.</strong></p>
@@ -60,7 +80,7 @@ In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` 
 
 <figure>
   <div style="border: 2px dashed #888; padding: 3rem 1rem; text-align: center;">RTL Viewer screenshot placeholder</div>
-  <figcaption><strong>Figure 4.</strong> Lab 0 design in the Quartus RTL Viewer.</figcaption>
+  <figcaption><strong>Figure 7.</strong> Lab 0 design in the Quartus RTL Viewer.</figcaption>
 </figure>
 
 <p><strong style="color: #c62828;">Replace this placeholder with a Lab 0 RTL Viewer screenshot showing the <code>circuit</code> instance and its switch and LED connections.</strong></p>
@@ -73,7 +93,7 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
 
 <figure>
   <img src="images/pin-planner-overview.png" alt="Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider">
-  <figcaption><strong>Figure 5.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
+  <figcaption><strong>Figure 8.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
 </figure>
 
 - **Node Name** is the port name or bus bit from `top_level.sv`. Match its spelling, case, and index exactly so Quartus applies the assignment to the intended signal.
@@ -83,7 +103,7 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
 
 <figure>
   <img src="images/pin-planner.png" alt="Pin Planner close-up showing the Node Name, Direction, and Location columns for two highlighted push-button inputs">
-  <figcaption><strong>Figure 6.</strong> The Node Name, Direction, and Location columns in Pin Planner.</figcaption>
+  <figcaption><strong>Figure 9.</strong> The Node Name, Direction, and Location columns in Pin Planner.</figcaption>
 </figure>
 
 *The highlighted push-button rows show how to read the table. For Lab 0, find the `sw` and `leds` nodes listed below.*
@@ -110,19 +130,19 @@ After entering the assignments, recompile before programming so Quartus fits the
 
 <figure>
   <img src="images/tools-tcl-scripts.png" alt="Quartus Tools menu with Tcl Scripts highlighted">
-  <figcaption><strong>Figure 7.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
+  <figcaption><strong>Figure 10.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
 </figure>
 
 <p><strong style="color: #c62828;">Image needs updating for Lab 0. The editor behind the Tools menu shows VHDL. Use a SystemVerilog project when recapturing the menu.</strong></p>
 
 <figure>
   <img src="images/tcl-scripts.png" alt="Quartus Tcl Scripts dialog with the Add to Project and Run controls">
-  <figcaption><strong>Figure 8.</strong> Add the pin assignment script to the project and run it.</figcaption>
+  <figcaption><strong>Figure 11.</strong> Add the pin assignment script to the project and run it.</figcaption>
 </figure>
 
 <figure>
   <img src="images/tcl-script-executed.png" alt="Quartus confirmation dialog reporting that the Tcl script executed">
-  <figcaption><strong>Figure 9.</strong> Quartus confirms that the Tcl script ran.</figcaption>
+  <figcaption><strong>Figure 12.</strong> Quartus confirms that the Tcl script ran.</figcaption>
 </figure>
 
 *After Quartus confirms that your script ran, check the imported assignments in Pin Planner.*
@@ -136,7 +156,7 @@ After entering the assignments, recompile before programming so Quartus fits the
 
    <figure>
      <img src="images/open-programmer.png" alt="Quartus showing three ways to open Programmer from the Tools menu, toolbar, and Tasks pane">
-     <figcaption><strong>Figure 10.</strong> Open Programmer from the Tools menu, toolbar, or Tasks pane.</figcaption>
+     <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu, toolbar, or Tasks pane.</figcaption>
    </figure>
 
    <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Project Navigator shows VHDL modules. Recapture the Programmer controls with the SystemVerilog project.</strong></p>
@@ -147,5 +167,5 @@ After entering the assignments, recompile before programming so Quartus fits the
 
 <figure>
   <img src="images/programmer.png" alt="Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected">
-  <figcaption><strong>Figure 11.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
+  <figcaption><strong>Figure 14.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
 </figure>

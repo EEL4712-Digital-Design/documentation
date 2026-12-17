@@ -23,9 +23,7 @@ and running a functional simulation.
 5.  Leave the remaining settings at their default values and click
     **OK**.
 
-![Creating a QuestaSim project](images/questa_create_project.png)
-
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. The Project Location field shows the old VHDL lab folder. Show the current SystemVerilog lab folder.</strong></p>
+![QuestaSim Create Project dialog with SimpleLogic as the project name and work as the default library](images/questa_create_project.png)
 
 After creating the project, the **Add items to the Project** window will
 appear.
@@ -143,9 +141,7 @@ Select:
 The waveform window will display the input and output signals over
 simulation time.
 
-![QuestaSim Wave window showing input and output traces over time](images/questa_waveform.png)
-
-*The Wave window example uses a different testbench and time scale.*
+![QuestaSim Wave window showing Lab 0 inputs A, B, C, and D and output Z through 50 ns](images/questa_waveform.png)
 
 In Lab 0, choose **Zoom Full** and compare `Z` with the expected values above.
 
