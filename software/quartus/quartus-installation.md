@@ -12,6 +12,8 @@ Install Quartus Prime Lite 23.1.1 with MAX 10 device support to compile designs 
 
 1. On the [Quartus Prime Lite 23.1.1 download page for Windows](https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-23-1-1-windows){: rel="noreferrer" referrerpolicy="no-referrer" }, select **Individual Files**, then download **Quartus Prime** under **Quartus Software** and **MAX 10 FPGA device support** under **Devices**. Save both files in the same folder.
 
+   You may need to register for an Altera account to download these files.
+
    If the Altera download page does not open in Firefox, try Google Chrome. We have seen access errors in Firefox.
 
    <figure style="width: 70%; margin: 1rem 0;">
