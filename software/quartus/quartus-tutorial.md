@@ -80,14 +80,21 @@ Select **Processing → Start Compilation**. Review **Compilation Report → Flo
 
 After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**, or select **RTL Viewer** under **Netlist Viewers** in the **Tasks** pane. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
 
-In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`. Expand `circuit` to see the logic that drives `Z`.
+In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`.
 
 <figure>
   <div style="position: relative;">
     <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
   </div>
-  <figcaption><strong>Figure 7.</strong> RTL Viewer in the Tasks pane and the Lab 0 schematic.</figcaption>
+  <figcaption><strong>Figure 7a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
+</figure>
+
+Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to expand it and view the gates that drive `Z`.
+
+<figure>
+  <img src="images/quartus-rtl-viewer-simplelogic.png" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
+  <figcaption><strong>Figure 7b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
 </figure>
 
 ## Assign the board pins
@@ -162,7 +169,7 @@ After entering the assignments, recompile before programming so Quartus fits the
 
    <figure>
      <div style="position: relative;">
-       <img src="images/open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with the Programmer command in the Tools menu and the Programmer toolbar icon outlined in red">
+       <img src="images/quartus-lab0-open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with the Programmer command in the Tools menu and the Programmer toolbar icon outlined in red">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 54.8% 68.8% 41% 23.6%; border: 3px solid #d00000; pointer-events: none;"></span>
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 9.1% 44.5% 87% 53.6%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
