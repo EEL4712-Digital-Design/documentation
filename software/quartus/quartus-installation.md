@@ -27,14 +27,14 @@ Install Quartus Prime Lite 23.1.1 with MAX 10 device support to compile designs 
 
 2. Run `QuartusLiteSetup-23.1std.1.993-windows.exe` and follow the setup wizard. Leave the default installation directory selected or record the directory you choose.
 
-   <figure style="width: 70%; margin: 1rem 0;">
+   <figure style="width: 35%; margin: 1rem 0;">
      <img src="images/quartus-installation-directory.png" width="682" height="539" style="display: block; width: 100%; height: auto;" alt="Quartus installer showing the default installation directory.">
      <figcaption><strong>Figure 2.</strong> Default installation directory in the Quartus setup wizard.</figcaption>
    </figure>
 
 3. On the component selection screen, select **Quartus Prime Lite Edition (Free)** and **MAX 10 FPGA** under **Devices**. Finish the installation.
 
-   <figure style="width: 70%; margin: 1rem 0;">
+   <figure style="width: 35%; margin: 1rem 0;">
      <img src="images/quartus-max-10-component-selection.png" width="680" height="540" style="display: block; width: 100%; height: auto;" alt="Quartus installer with MAX 10 FPGA selected under Devices.">
      <figcaption><strong>Figure 3.</strong> MAX 10 FPGA device support selected in the Quartus setup wizard.</figcaption>
    </figure>
