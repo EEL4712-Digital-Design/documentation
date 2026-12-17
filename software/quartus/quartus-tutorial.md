@@ -59,31 +59,33 @@ For an existing project, open **Assignments → Settings → EDA Tool Settings �
 In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and choose **Set as Top-Level Entity**.
 
 <figure>
-  <img src="images/quartus-set-top-level-entity.png" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command visible in the context menu">
+  <div style="position: relative;">
+    <img src="images/quartus-set-top-level-entity.png" width="1129" height="748" style="display: block; width: 100%; height: auto;" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command outlined in red">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.8% 67% 66.4% 5.7%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
   <figcaption><strong>Figure 5.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
 </figure>
 
 Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
 
 <figure>
-  <img src="images/compile-design.png" alt="Quartus window highlighting the Processing menu and the Compile Design task">
-  <figcaption><strong>Figure 6.</strong> Start compilation from the Processing menu or the Tasks pane.</figcaption>
+  <img src="images/compile-design.png" alt="Quartus Flow Summary showing a successful compilation with top_level as the top-level entity">
+  <figcaption><strong>Figure 6.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
 </figure>
-
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. The Files pane shows the old VHDL project. The current project uses SimpleLogic.sv and top_level.sv.</strong></p>
 
 ## View the design in RTL Viewer
 
-After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
+After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**, or select **RTL Viewer** under **Netlist Viewers** in the **Tasks** pane. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
 
 In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`. Expand `circuit` to see the logic that drives `Z`.
 
 <figure>
-  <div style="border: 2px dashed #888; padding: 3rem 1rem; text-align: center;">RTL Viewer screenshot placeholder</div>
-  <figcaption><strong>Figure 7.</strong> Lab 0 design in the Quartus RTL Viewer.</figcaption>
+  <div style="position: relative;">
+    <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
+  <figcaption><strong>Figure 7.</strong> RTL Viewer in the Tasks pane and the Lab 0 schematic.</figcaption>
 </figure>
-
-<p><strong style="color: #c62828;">Replace this placeholder with a Lab 0 RTL Viewer screenshot showing the <code>circuit</code> instance and its switch and LED connections.</strong></p>
 
 ## Assign the board pins
 
@@ -102,11 +104,12 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
 - **I/O Standard** is the electrical signaling standard specified by the board manual.
 
 <figure>
-  <img src="images/pin-planner.png" alt="Pin Planner close-up showing the Node Name, Direction, and Location columns for two highlighted push-button inputs">
-  <figcaption><strong>Figure 9.</strong> The Node Name, Direction, and Location columns in Pin Planner.</figcaption>
+  <div style="position: relative;">
+    <img src="images/quartus-lab0-pin-locations.png" width="1106" height="861" style="display: block; width: 100%; height: auto;" alt="Quartus Pin Planner with a red box around the blank Location cells for leds[0] and sw[3] through sw[0]">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 69.9% 63.3% 18.9% 27.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
+  <figcaption><strong>Figure 9.</strong> Enter the five Lab 0 pin assignments in the boxed Location cells.</figcaption>
 </figure>
-
-*The highlighted push-button rows show how to read the table. For Lab 0, find the `sw` and `leds` nodes listed below.*
 
 Enter the SW0 assignment below, then look up the remaining locations.
 
@@ -133,8 +136,6 @@ After entering the assignments, recompile before programming so Quartus fits the
   <figcaption><strong>Figure 10.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
 </figure>
 
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. The editor behind the Tools menu shows VHDL. Use a SystemVerilog project when recapturing the menu.</strong></p>
-
 <figure>
   <img src="images/tcl-scripts.png" alt="Quartus Tcl Scripts dialog with the Add to Project and Run controls">
   <figcaption><strong>Figure 11.</strong> Add the pin assignment script to the project and run it.</figcaption>
@@ -155,11 +156,13 @@ After entering the assignments, recompile before programming so Quartus fits the
    Open **Tools → Programmer** in Quartus. You can also click the **Programmer** toolbar icon or select **Program Device (Open Programmer)** in the Tasks pane.
 
    <figure>
-     <img src="images/open-programmer.png" alt="Quartus showing three ways to open Programmer from the Tools menu, toolbar, and Tasks pane">
-     <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu, toolbar, or Tasks pane.</figcaption>
+     <div style="position: relative;">
+       <img src="images/open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with the Programmer command in the Tools menu and the Programmer toolbar icon outlined in red">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 54.8% 68.8% 41% 23.6%; border: 3px solid #d00000; pointer-events: none;"></span>
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 9.1% 44.5% 87% 53.6%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
+     <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
    </figure>
-
-   <p><strong style="color: #c62828;">Image needs updating for Lab 0. The Project Navigator shows VHDL modules. Recapture the Programmer controls with the SystemVerilog project.</strong></p>
 
 3. Click **Hardware Setup**, select **USB-Blaster [USB-x]**, and use **JTAG** mode. If USB-Blaster is missing, check the USB connection and install the driver from the Quartus installation directory. [Altera USB-Blaster driver instructions](https://docs.altera.com/r/docs/683076/current/altera-fpga-download-cable-user-guide/installing-the-altera-fpga-download-cable-driver-on-windows)
 4. Use `output_files/Lab0.sof` for volatile JTAG programming. If the file is missing from the list, click **Add File** and select it. Check **Program/Configure**, click **Start**, and wait for progress to reach **100%**. A `.pof` targets nonvolatile configuration memory and can replace the factory design.
