@@ -111,6 +111,8 @@ Open **Assignments → Pin Planner** after the first compile. The upper pane sho
   <figcaption><strong>Figure 9.</strong> Enter the five Lab 0 pin assignments in the boxed Location cells.</figcaption>
 </figure>
 
+You can also open the drop-down list in a **Location** cell and scroll to find the FPGA pin name.
+
 Enter the SW0 assignment below, then look up the remaining locations.
 
 | Board signal | Node Name | Location | I/O Standard |
