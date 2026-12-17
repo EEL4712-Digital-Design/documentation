@@ -50,7 +50,10 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 For an existing project, open **Assignments → Settings → EDA Tool Settings → Simulation** to update the tool and format.
 
 <figure>
-  <img src="images/eda-simulation-settings.png" alt="Quartus EDA Tool Settings with QuestaSim and SystemVerilog HDL selected in the Simulation row">
+  <div style="position: relative;">
+    <img src="images/eda-simulation-settings.png" width="804" height="656" style="display: block; width: 100%; height: auto;" alt="Quartus EDA Tool Settings with QuestaSim and SystemVerilog HDL boxed in red in the Simulation row">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.4% 47.3% 66.2% 17.8%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
   <figcaption><strong>Figure 4.</strong> Select QuestaSim and SystemVerilog HDL in the Simulation row.</figcaption>
 </figure>
 
