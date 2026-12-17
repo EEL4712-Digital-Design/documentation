@@ -17,7 +17,7 @@ This site contains course documentation for EEL 4712 Digital Design at the Unive
 
 ## Software Usage
 
-The sample SystemVerilog design, testbench, and board wrapper used in these tutorials are provided in the [Lab 0 repository on GitHub](https://github.com/EEL4712-Digital-Design/lab0-main).
+The sample SystemVerilog design, testbench, and board wrapper used in these tutorials are provided in the [Lab 0 repository on GitHub](https://github.com/EEL4712-Digital-Design/lab0-main). Sign in to your GitHub account to access the repository. If you’re signed out, GitHub may show a 404 error.
 
 1. Read the [Recommended Workflow]({% link best-practices/best-practices.md %}).
 2. [Simulate SystemVerilog designs using QuestaSim]({% link software/questa/questa-tutorial.md %}).

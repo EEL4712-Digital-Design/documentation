@@ -48,14 +48,11 @@ You can still use Questa for compilation and simulation and Quartus for synthesi
 
 ### HDL language support
 
-For Lab 0, use an editor extension that supports SystemVerilog. For VHDL projects, use a VHDL extension.
+For Lab 0, use the **Verilog-HDL/SystemVerilog** extension by Masahiro Hiramori in VS Code.
+
+![Verilog-HDL/SystemVerilog extension for VS Code](images/vscode-systemverilog-extension.png)
 
 **Modern VHDL** is the primary recommended VS Code extension for VHDL development. It provides VHDL language support, syntax highlighting, basic syntax checking, and code-completion features.
-
-<!-- Insert image from the tutorial showing the Modern VHDL extension here. -->
-![Modern VHDL extension](images/modern_vhdl.png)
-
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. Show a VS Code extension with SystemVerilog support.</strong></p>
 
 ### vscode-pdf
 
@@ -64,12 +61,9 @@ The **vscode-pdf** extension allows PDF documents to be viewed directly inside V
 <!-- Insert image from the tutorial showing the vscode-pdf extension here. -->
 ![vscode-pdf extension](images/vscode.png)
 
-For example, VS Code can be arranged so that the VHDL design file, testbench, lab instructions, and VHDL reference material are all visible at the same time.
+For Lab 0, you can open the SystemVerilog design (`SimpleLogic.sv`) and its testbench (`SimpleLogic_tb.sv`) side by side in VS Code.
 
-<!-- Insert image from the tutorial showing the example VS Code workspace here. -->
-![Example VS Code workspace](images/vscode_workspace.png)
-
-<p><strong style="color: #c62828;">Image needs updating for Lab 0. Show the SystemVerilog design and testbench alongside the current lab instructions.</strong></p>
+![VS Code with the Lab 0 SystemVerilog design on the left and its testbench on the right](images/vscode-systemverilog-workspace.png)
 
 ## GitHub Copilot
 
