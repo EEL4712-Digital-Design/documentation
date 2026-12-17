@@ -12,8 +12,8 @@ This site contains course documentation for EEL 4712 Digital Design at the Unive
 
 - [Install Siemens QuestaSim]({% link software/questa/questa-installation.md %})
 - [Install Quartus Prime Lite]({% link software/quartus/quartus-installation.md %})
-- [Access the UF ECE Linux servers]({% link remote-access/ece-linux-server-access.md %})
-- [Learn Git and GitHub basics]({% link git-and-github/git-and-github.md %})
+- [Access the UF ECE Linux servers]({% link remote-access/ece-linux-server-access.md %}) (optional if both tools are installed locally)
+- Learn Git and GitHub basics with UF’s [Introduction to Git and GitHub](https://ufl.instructure.com/enroll/TWR9LR?utm) course
 
 ## Software Usage
 
