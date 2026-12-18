@@ -10,7 +10,7 @@ nav_order: 2
 
 In this tutorial, you’ll learn how to map the SystemVerilog design you simulated in QuestaSim onto the DE10-Lite FPGA board. You’ll assign the design’s signals to board pins, compile the design in Quartus, and program the FPGA.
 
-Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link software/quartus/quartus-installation.md %}) and complete the [QuestaSim simulation tutorial]({% link software/questa/questa-tutorial.md %}).
+Before starting, [get the tutorial files]({% link lab0-files.md %}), [install Quartus Prime Lite with MAX 10 device support]({% link software/quartus/quartus-installation.md %}), and complete the [QuestaSim simulation tutorial]({% link software/questa/questa-tutorial.md %}).
 
 ## Create the project
 
@@ -25,22 +25,10 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
    In `top_level.sv`, the declaration `SimpleLogic circuit (...)` creates one instance of the `SimpleLogic` module and names it `circuit`. The arrows point to the module type and the instance name.
 
-   ```systemverilog
-   module top_level (
-       input  logic [3:0] sw,
-       output logic [0:0] leds
-   );
-       SimpleLogic circuit (
-   //  ↑           ↑
-   //  Module type Instance name
-           .A(sw[0]),   // sw[0]   → input A
-           .B(sw[1]),   // sw[1]   → input B
-           .C(sw[2]),   // sw[2]   → input C
-           .D(sw[3]),   // sw[3]   → input D
-           .Z(leds[0])  // leds[0] ← output Z
-       );
-   endmodule
-   ```
+   <figure>
+     <img src="images/lab0-top-level-annotated.png" width="1520" height="876" alt="The original top_level.sv source with red arrows labeling the SimpleLogic module type, the circuit instance, the switch inputs A through D, and the output Z that drives leds[0].">
+     <figcaption>How top_level.sv instantiates and connects SimpleLogic.</figcaption>
+   </figure>
 
    In a named port connection such as `.A(sw[0])`, the name after the dot is a port on `SimpleLogic`, and the expression in parentheses is the signal in `top_level` connected to that port.
 
@@ -139,7 +127,7 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
        <img src="images/quartus-lab0-pin-locations.png" width="1106" height="861" style="display: block; width: 100%; height: auto;" alt="Quartus Pin Planner with a red box around the blank Location cells for leds[0] and sw[3] through sw[0]">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 69.9% 63.3% 18.9% 27.5%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
-     <figcaption><strong>Figure 9.</strong> Pin Planner before assignment. The five boxed Location cells are blank.</figcaption>
+     <figcaption><strong>Figure 9a.</strong> Pin Planner before assignment. The five boxed Location cells are blank.</figcaption>
    </figure>
 
 2. Find the board’s pin locations with either of these methods.
@@ -158,6 +146,15 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
    | LEDR0 | `leds[0]` | `PIN_A8` | 3.3-V LVTTL |
 
 4. In Pin Planner, enter each pin in the corresponding **Location** cell. You can type the pin name or open the drop-down and scroll to it. Set **I/O Standard** to **3.3-V LVTTL** for all five rows. Recompile before programming and verify that **Fitter Location** matches **Location** for each signal.
+
+   If Quartus reports that a pin is already assigned, find the other row with that pin in the **Location** column. Clear the previous assignment from that row, then assign the pin to the intended Lab 0 signal.
+
+   When the pin locations are complete, the five **Location** and **Fitter Location** entries should match [Figure 9b](#lab0-pin-locations-complete). The screenshot shows **2.5 V** in the **I/O Standard** column. Use **3.3-V LVTTL** as specified in the table above.
+
+   <figure id="lab0-pin-locations-complete">
+     <img src="images/quartus-lab0-pin-locations-complete.png" alt="Pin Planner with matching Location and Fitter Location values for leds[0] and sw[0] through sw[3]">
+     <figcaption><strong>Figure 9b.</strong> Completed Lab 0 pin locations in Pin Planner.</figcaption>
+   </figure>
 
 ### Reuse pin assignments in another lab
 

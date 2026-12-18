@@ -11,6 +11,8 @@ This guide summarizes the recommended workflow for creating a QuestaSim
 project, adding SystemVerilog design and testbench files, compiling the project,
 and running a functional simulation.
 
+Before starting, [get the tutorial files]({% link lab0-files.md %}).
+
 ## Creating a Project in QuestaSim
 
 <p><mark style="background-color: #ff0; color: #000;"><strong>Do not use spaces anywhere in the full QuestaSim project path. This includes every parent folder and the project folder itself. Use only letters, numbers, and underscores in folder names.</strong></mark></p>
