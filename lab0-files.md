@@ -1,14 +1,15 @@
 ---
-title: Get the Lab 0 files
+title: Get the Tutorial Files
 layout: default
-nav_exclude: true
+nav_order: 6
 ---
 
-# Get the Lab 0 files
+# Tutorial Files
 
-The [public Lab 0 repository on GitHub](https://github.com/EEL4712-Digital-Design/lab0-main) contains the sample SystemVerilog design, testbench, and board wrapper used in the QuestaSim and Quartus tutorials.
+The Lab 0 files include the sample SystemVerilog design, testbench, and board wrapper used in the QuestaSim and Quartus tutorials. You can get them in either of two ways.
 
-If you’re enrolled in EEL 4712, sign in to GitHub and use the GitHub Classroom assignment link provided in the course to get your assigned Lab 0 repository.
+1. **If you’re enrolled in EEL4712C: Digital Design**, sign in to GitHub and accept the Lab 0 assignment using the invitation link provided in the course. Accepting the assignment creates your assigned repository in [GitHub Classroom](https://classroom.github.com/).
+2. **Use the public repository.** Download or clone the files directly from the [Lab 0 repository on GitHub](https://github.com/EEL4712-Digital-Design/lab0-main).
 
 ## Optional Git and GitHub practice
 

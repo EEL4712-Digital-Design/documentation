@@ -17,6 +17,6 @@ This site contains course documentation for EEL 4712 Digital Design at the Unive
 ## Software Usage
 
 1. Read the [Recommended Workflow]({% link best-practices/best-practices.md %}).
-2. [Get the Lab 0 files]({% link lab0-files.md %}).
+2. [Get the Tutorial Files]({% link lab0-files.md %}).
 3. [Simulate SystemVerilog designs using QuestaSim]({% link software/questa/questa-tutorial.md %}).
 4. [Compile a Quartus project and program the DE10-Lite]({% link software/quartus/quartus-tutorial.md %}).
