@@ -65,48 +65,47 @@ For an existing project, open **Assignments → Settings → EDA Tool Settings �
 
 ## Compile the design
 
-In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and choose **Set as Top-Level Entity**.
+1. In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and choose **Set as Top-Level Entity**.
 
-<figure>
-  <div style="position: relative;">
-    <img src="images/quartus-set-top-level-entity.png" width="1129" height="748" style="display: block; width: 100%; height: auto;" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command outlined in red">
-    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.8% 67% 66.4% 5.7%; border: 3px solid #d00000; pointer-events: none;"></span>
-  </div>
-  <figcaption><strong>Figure 6.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
-</figure>
+   <figure>
+     <div style="position: relative;">
+       <img src="images/quartus-set-top-level-entity.png" width="1129" height="748" style="display: block; width: 100%; height: auto;" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command outlined in red">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.8% 67% 66.4% 5.7%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
+     <figcaption><strong>Figure 6.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
+   </figure>
 
-Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
+2. Select **Processing → Start Compilation**.
+3. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
 
-<figure>
-  <div style="position: relative;">
-    <img src="images/quartus-lab0-compile-design.png" width="1380" height="752" style="display: block; width: 100%; height: auto;" alt="Quartus Flow Summary showing a successful compilation, with the Processing menu and Compile Design task outlined in red">
-    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 4.3% 76.8% 92.5% 18.1%; border: 3px solid #d00000; pointer-events: none;"></span>
-    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 43.3% 87.2% 53.7% 4.5%; border: 3px solid #d00000; pointer-events: none;"></span>
-  </div>
-  <figcaption><strong>Figure 7.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
-</figure>
+   <figure>
+     <div style="position: relative;">
+       <img src="images/quartus-lab0-compile-design.png" width="1380" height="752" style="display: block; width: 100%; height: auto;" alt="Quartus Flow Summary showing a successful compilation, with the Processing menu and Compile Design task outlined in red">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 4.3% 76.8% 92.5% 18.1%; border: 3px solid #d00000; pointer-events: none;"></span>
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 43.3% 87.2% 53.7% 4.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
+     <figcaption><strong>Figure 7.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
+   </figure>
 
 ## View the design in RTL Viewer
 
-After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**, or select **RTL Viewer** under **Netlist Viewers** in the **Tasks** pane. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
+1. After the first successful compilation, open **Tools → Netlist Viewers → RTL Viewer**, or select **RTL Viewer** under **Netlist Viewers** in the **Tasks** pane. The viewer shows a schematic of the design structure before Quartus maps it to FPGA resources.
+2. In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`.
+3. Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to expand it and view the gates that drive `Z`.
 
-In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`.
-
-Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to expand it and view the gates that drive `Z`.
-
-<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
-  <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <div style="position: relative;">
-      <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
-      <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
-    </div>
-    <figcaption><strong>Figure 8a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
-  </figure>
-  <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <img src="images/quartus-rtl-viewer-simplelogic.png" width="921" height="635" style="display: block; width: 100%; height: auto; aspect-ratio: 1379 / 747; object-fit: cover; object-position: top;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
-    <figcaption><strong>Figure 8b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
-  </figure>
-</div>
+   <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+     <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
+       <div style="position: relative;">
+         <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
+         <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+       </div>
+       <figcaption><strong>Figure 8a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
+     </figure>
+     <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
+       <img src="images/quartus-rtl-viewer-simplelogic.png" width="921" height="635" style="display: block; width: 100%; height: auto; aspect-ratio: 1379 / 747; object-fit: cover; object-position: top;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
+       <figcaption><strong>Figure 8b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
+     </figure>
+   </div>
 
 ## Assign the board pins
 
