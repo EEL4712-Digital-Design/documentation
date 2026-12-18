@@ -111,43 +111,32 @@ For an existing project, open **Assignments → Settings → EDA Tool Settings �
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.
 
-1. Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
-
-   <figure>
-     <img src="images/pin-planner-overview.png" alt="Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider">
-     <figcaption><strong>Figure 9.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
-   </figure>
-
-2. Find the switch and LED rows and identify the assignment columns.
-
-   - **Node Name** is the port name or bus bit from `top_level.sv`. Match its spelling, case, and index exactly so Quartus applies the assignment to the intended signal.
-   - **Direction** comes from the SystemVerilog port declaration. The `sw` bits are inputs and `leds[0]` is an output.
-   - **Location** is the physical FPGA package pin to enter. **Fitter Location** reports the pin Quartus used during compilation. Enter your assignment in **Location**.
-   - **I/O Standard** is the electrical signaling standard specified by the board manual.
+1. Open **Assignments → Pin Planner** after the first compile. Drag the divider upward if you need more room for the table. Find the `sw[0]` through `sw[3]` and `leds[0]` rows under **Node Name**. Their **Location** cells are initially blank. **Fitter Location** may already show pins chosen by Quartus during compilation.
 
    <figure>
      <div style="position: relative;">
        <img src="images/quartus-lab0-pin-locations.png" width="1106" height="861" style="display: block; width: 100%; height: auto;" alt="Quartus Pin Planner with a red box around the blank Location cells for leds[0] and sw[3] through sw[0]">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 69.9% 63.3% 18.9% 27.5%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
-     <figcaption><strong>Figure 10.</strong> Enter the five Lab 0 pin assignments in the boxed Location cells.</figcaption>
+     <figcaption><strong>Figure 9.</strong> Pin Planner before assignment. The five boxed Location cells are blank.</figcaption>
    </figure>
 
-   You can also open the drop-down list in a **Location** cell and scroll to find the FPGA pin name.
+2. Find the board’s pin locations with either of these methods.
 
-3. Enter the SW0 assignment below, then look up the remaining locations.
+   - Look up SW0–SW3 in Table 3-4 on printed page 26 and LEDR0 in Table 3-5 on printed page 27 of the [Terasic DE10-Lite User Manual](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/DE10-Lite_User_Manual.pdf) included with Lab 0.
+   - If you have the DE10-Lite board reference project, search its Quartus settings file (`.qsf`) for the location assignments for the same switch and LED signals.
+
+3. Compare the pins you found with the expected Lab 0 assignments.
 
    | Board signal | Node Name | Location | I/O Standard |
    | --- | --- | --- | --- |
    | SW0 | `sw[0]` | `PIN_C10` | 3.3-V LVTTL |
-   | SW1 | `sw[1]` | Look up in documentation | 3.3-V LVTTL |
-   | SW2 | `sw[2]` | Look up in documentation | 3.3-V LVTTL |
-   | SW3 | `sw[3]` | Look up in documentation | 3.3-V LVTTL |
-   | LEDR0 | `leds[0]` | Look up in documentation | 3.3-V LVTTL |
+   | SW1 | `sw[1]` | `PIN_C11` | 3.3-V LVTTL |
+   | SW2 | `sw[2]` | `PIN_D12` | 3.3-V LVTTL |
+   | SW3 | `sw[3]` | `PIN_C12` | 3.3-V LVTTL |
+   | LEDR0 | `leds[0]` | `PIN_A8` | 3.3-V LVTTL |
 
-   Look up the missing **Location** values in the copy of the [Terasic DE10-Lite User Manual](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/DE10-Lite_User_Manual.pdf) included with Lab 0. Use Table 3-4 on printed page 26 for the switches and Table 3-5 on printed page 27 for the LED. Enter each FPGA pin in the **Location** field for its corresponding node.
-
-4. After entering the assignments, recompile before programming so Quartus fits the design to the selected pins. After compilation, verify that **Fitter Location** matches **Location** for all five nodes.
+4. In Pin Planner, enter each pin in the corresponding **Location** cell. You can type the pin name or open the drop-down and scroll to it. Set **I/O Standard** to **3.3-V LVTTL** for all five rows. Recompile before programming and verify that **Fitter Location** matches **Location** for each signal.
 
 ### Reuse pin assignments in another lab
 
@@ -157,17 +146,17 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
 
 <figure>
   <img src="images/tools-tcl-scripts.png" alt="Quartus Tools menu with Tcl Scripts highlighted">
-  <figcaption><strong>Figure 11.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
+  <figcaption><strong>Figure 10.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
 </figure>
 
 <figure>
   <img src="images/tcl-scripts.png" alt="Quartus Tcl Scripts dialog with the Add to Project and Run controls">
-  <figcaption><strong>Figure 12.</strong> Add the pin assignment script to the project and run it.</figcaption>
+  <figcaption><strong>Figure 11.</strong> Add the pin assignment script to the project and run it.</figcaption>
 </figure>
 
 <figure>
   <img src="images/tcl-script-executed.png" alt="Quartus confirmation dialog reporting that the Tcl script executed">
-  <figcaption><strong>Figure 13.</strong> Quartus confirms that the Tcl script ran.</figcaption>
+  <figcaption><strong>Figure 12.</strong> Quartus confirms that the Tcl script ran.</figcaption>
 </figure>
 
 *After Quartus confirms that your script ran, check the imported assignments in Pin Planner.*
@@ -184,7 +173,7 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
        <img src="images/quartus-lab0-open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with Programmer selected in the Tools menu and the Programmer toolbar icon outlined in red">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 9.1% 44.5% 87% 53.6%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
-     <figcaption><strong>Figure 14.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
+     <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
    </figure>
 
 3. Click **Hardware Setup**, select **USB-Blaster [USB-x]**, and use **JTAG** mode. If USB-Blaster is missing, check the USB connection and install the driver from the Quartus installation directory. [Altera USB-Blaster driver instructions](https://docs.altera.com/r/docs/683076/current/altera-fpga-download-cable-user-guide/installing-the-altera-fpga-download-cable-driver-on-windows)
@@ -193,5 +182,5 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
 
 <figure>
   <img src="images/programmer.png" alt="Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected">
-  <figcaption><strong>Figure 15.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
+  <figcaption><strong>Figure 14.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
 </figure>
