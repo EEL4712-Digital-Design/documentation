@@ -152,7 +152,10 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
    When the pin locations are complete, the five **Location** and **Fitter Location** entries should match [Figure 9b](#lab0-pin-locations-complete). The screenshot shows **2.5 V** in the **I/O Standard** column. Use **3.3-V LVTTL** as specified in the table above.
 
    <figure id="lab0-pin-locations-complete">
-     <img src="images/quartus-lab0-pin-locations-complete.png" alt="Pin Planner with matching Location and Fitter Location values for leds[0] and sw[0] through sw[3]">
+     <div style="position: relative;">
+       <img src="images/quartus-lab0-pin-locations-complete.png" width="1109" height="860" style="display: block; width: 100%; height: auto;" alt="Pin Planner with a red outline around the node names and assigned pin locations for leds[0] and sw[0] through sw[3]">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 70.2% 63.2% 18.6% 5.1%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
      <figcaption><strong>Figure 9b.</strong> Completed Lab 0 pin locations in Pin Planner.</figcaption>
    </figure>
 
@@ -196,7 +199,7 @@ Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10
 
 3. Click **Hardware Setup**, select **USB-Blaster [USB-x]**, and use **JTAG** mode. If USB-Blaster is missing, check the USB connection and install the driver from the Quartus installation directory. [Altera USB-Blaster driver instructions](https://docs.altera.com/r/docs/683076/current/altera-fpga-download-cable-user-guide/installing-the-altera-fpga-download-cable-driver-on-windows)
 4. Use `output_files/Lab0.sof` for volatile JTAG programming. If the file is missing from the list, click **Add File** and select it. Check **Program/Configure**, click **Start**, and wait for progress to reach **100%**. A `.pof` targets nonvolatile configuration memory and can replace the factory design.
-5. Test the design using the [expected values from the QuestaSim tutorial]({% link software/questa/questa-tutorial.md %}#understanding-the-testbench). Start with SW0–SW3 down, then raise SW0, SW1, SW2, and SW3 in order, leaving each switch up. LEDR0 should be on, off, on, off, then on.
+5. Test the design using the [expected values from the QuestaSim tutorial]({% link software/questa/questa-tutorial.md %}#understanding-the-testbench). LEDR0 is active-high, so it turns on when `Z = 1` and off when `Z = 0`. Start with SW0–SW3 down, then raise SW0, SW1, SW2, and SW3 in order, leaving each switch up. LEDR0 should be on, off, on, off, then on.
 
 <figure>
   <img src="images/programmer.png" alt="Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected">
