@@ -49,7 +49,7 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
 For an existing project, open **Assignments → Settings → EDA Tool Settings → Simulation** to update the tool and format.
 
-<figure>
+<figure style="width: 50%; margin: 1rem 0;">
   <div style="position: relative;">
     <img src="images/eda-simulation-settings.png" width="804" height="656" style="display: block; width: 100%; height: auto;" alt="Quartus EDA Tool Settings with QuestaSim and SystemVerilog HDL boxed in red in the Simulation row">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.4% 47.3% 66.2% 17.8%; border: 3px solid #d00000; pointer-events: none;"></span>
@@ -72,7 +72,11 @@ In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and c
 Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
 
 <figure>
-  <img src="images/compile-design.png" alt="Quartus Flow Summary showing a successful compilation with top_level as the top-level entity">
+  <div style="position: relative;">
+    <img src="images/quartus-lab0-compile-design.png" width="1380" height="752" style="display: block; width: 100%; height: auto;" alt="Quartus Flow Summary showing a successful compilation, with the Processing menu and Compile Design task outlined in red">
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 4.3% 76.8% 92.5% 18.1%; border: 3px solid #d00000; pointer-events: none;"></span>
+    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 43.3% 87.2% 53.7% 4.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+  </div>
   <figcaption><strong>Figure 6.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
 </figure>
 
@@ -82,24 +86,30 @@ After the first successful compilation, open **Tools → Netlist Viewers → RTL
 
 In the schematic, find the `circuit` instance of `SimpleLogic`. Trace `sw[3:0]` to its inputs and follow its output `Z` to `leds[0]`.
 
-<figure>
-  <div style="position: relative;">
-    <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
-    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
-  </div>
-  <figcaption><strong>Figure 7a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
-</figure>
-
 Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to expand it and view the gates that drive `Z`.
 
-<figure>
-  <img src="images/quartus-rtl-viewer-simplelogic.png" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
-  <figcaption><strong>Figure 7b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+  <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
+    <div style="position: relative;">
+      <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
+      <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+    </div>
+    <figcaption><strong>Figure 7a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
+  </figure>
+  <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
+    <img src="images/quartus-rtl-viewer-simplelogic.png" style="display: block; width: 100%; height: auto;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
+    <figcaption><strong>Figure 7b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
+  </figure>
+</div>
 
 ## Assign the board pins
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.
+
+<figure>
+  <img src="images/lab0-board-signal-mapping.png" alt="SW0 through SW3 connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to LEDR0.">
+  <figcaption>Lab 0 signal paths between the DE10-Lite, the top-level ports, and SimpleLogic.</figcaption>
+</figure>
 
 Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
 
@@ -169,8 +179,7 @@ After entering the assignments, recompile before programming so Quartus fits the
 
    <figure>
      <div style="position: relative;">
-       <img src="images/quartus-lab0-open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with the Programmer command in the Tools menu and the Programmer toolbar icon outlined in red">
-       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 54.8% 68.8% 41% 23.6%; border: 3px solid #d00000; pointer-events: none;"></span>
+       <img src="images/quartus-lab0-open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with Programmer selected in the Tools menu and the Programmer toolbar icon outlined in red">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 9.1% 44.5% 87% 53.6%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
      <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
