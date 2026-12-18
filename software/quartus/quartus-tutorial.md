@@ -23,6 +23,27 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
      <figcaption><strong>Figure 1.</strong> Signal paths between the DE10-Lite switches and LED, top_level.sv, and SimpleLogic.sv.</figcaption>
    </figure>
 
+   In `top_level.sv`, the declaration `SimpleLogic circuit (...)` creates one instance of the `SimpleLogic` module and names it `circuit`. The arrows point to the module type and the instance name.
+
+   ```systemverilog
+   module top_level (
+       input  logic [3:0] sw,
+       output logic [0:0] leds
+   );
+       SimpleLogic circuit (
+   //  ↑           ↑
+   //  Module type Instance name
+           .A(sw[0]),   // sw[0]   → input A
+           .B(sw[1]),   // sw[1]   → input B
+           .C(sw[2]),   // sw[2]   → input C
+           .D(sw[3]),   // sw[3]   → input D
+           .Z(leds[0])  // leds[0] ← output Z
+       );
+   endmodule
+   ```
+
+   In a named port connection such as `.A(sw[0])`, the name after the dot is a port on `SimpleLogic`, and the expression in parentheses is the signal in `top_level` connected to that port.
+
 2. Open Quartus Prime Lite and select **File → New Project Wizard**. Use the lab folder as the working directory, `Lab0` as the project name, and `top_level` as the top-level entity.
 
    <figure style="width: 70%; margin: 1rem 0;">
