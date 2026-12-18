@@ -8,6 +8,24 @@ nav_order: 3
 
 # Advanced QuestaSim Use
 
+- [Change how a signal value is displayed](#change-how-a-signal-value-is-displayed)
+- [Launch a simulation from the command line](#launch-a-simulation-from-the-command-line)
+- [Override a testbench parameter](#override-a-testbench-parameter)
+- [View signals in the design hierarchy](#view-signals-in-the-design-hierarchy)
+- [Simulate Quartus IP in QuestaSim](#simulate-quartus-ip-in-questasim)
+
+## Change how a signal value is displayed
+
+1. In the **Wave** window, right-click the name of the signal whose values you want to reformat.
+2. Open **Radix** and choose **Binary**, **Hexadecimal**, **Decimal** for signed values, or **Unsigned** for unsigned decimal values. Choose **Use Global Setting** to return the signal to the default display format.
+
+Changing the radix only affects how QuestaSim displays the value. The signal’s bits stay the same. For example, `4'b1111` displays as `-1` in **Decimal**, `15` in **Unsigned**, and `F` in **Hexadecimal**.
+
+<figure>
+  <img src="images/questa-wave-signal-radix.png" alt="QuestaSim Wave window with the signal context menu open and Decimal highlighted in the Radix submenu">
+  <figcaption><strong>Figure 1.</strong> Choose a signal’s display radix in the Wave window.</figcaption>
+</figure>
+
 ## Launch a simulation from the command line
 
 Compile your design and testbench first. From the project directory where the compiled `work` library is mapped, launch QuestaSim from your system terminal. This example uses the Lab 2 adder testbench.
@@ -35,7 +53,7 @@ The Lab 2 testbench `adder_tb` defaults to `WIDTH = 8` and passes that parameter
 
    <figure>
      <img src="images/questa-parameter-override.png" alt="QuestaSim Start Simulation dialog on the Others tab, with WIDTH set to 4 under Generics/Parameters and Override set to no">
-     <figcaption><strong>Figure 1.</strong> Override WIDTH in the Start Simulation dialog.</figcaption>
+     <figcaption><strong>Figure 2.</strong> Override WIDTH in the Start Simulation dialog.</figcaption>
    </figure>
 
 3. Click **OK** to load the testbench, then select **Simulate → Run → Run -All**.
@@ -70,18 +88,6 @@ You can also add `-gWIDTH=4` to the terminal launch command above. To try anothe
      <div style="border: 2px dashed #888; padding: 2rem; text-align: center;">Screenshot TBD</div>
      <figcaption><strong style="color: #c62828;">TBD: Show the instance’s signals in Objects and the resulting traces in Wave.</strong></figcaption>
    </figure>
-
-### Change how a signal value is displayed
-
-1. In the **Wave** window, right-click the name of the signal whose values you want to reformat.
-2. Open **Radix** and choose **Binary**, **Hexadecimal**, **Decimal** for signed values, or **Unsigned** for unsigned decimal values. Choose **Use Global Setting** to return the signal to the default display format.
-
-Changing the radix only affects how QuestaSim displays the value. The signal’s bits stay the same. For example, `4'b1111` displays as `-1` in **Decimal**, `15` in **Unsigned**, and `F` in **Hexadecimal**.
-
-<figure>
-  <img src="images/questa-wave-signal-radix.png" alt="QuestaSim Wave window with the signal context menu open and Decimal highlighted in the Radix submenu">
-  <figcaption><strong>Figure 2.</strong> Choose a signal’s display radix in the Wave window.</figcaption>
-</figure>
 
 ## Simulate Quartus IP in QuestaSim
 
