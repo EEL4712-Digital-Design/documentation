@@ -117,9 +117,17 @@ included.
 
     > Simulate the **testbench**, not the design module directly.
 
-4.  **BEFORE** clicking "OK", click **Optimization Options...**
-5.  Select **Apply full visibility to all modules (full debug mode)**.
-6.  Click **OK**, and then **OK** again to start the simulation.
+4.  Before loading the testbench, click **Optimization Options...** on the **Design** tab. Keep optimization enabled.
+5.  On the **Visibility** tab, select **Apply full visibility to all modules (full debug mode)** so you can inspect signals in the Wave window.
+
+    <figure>
+      <img src="images/questa-full-signal-visibility.png" alt="QuestaSim Optimization Options with Apply full visibility to all modules selected on the Visibility tab">
+      <figcaption>Use the Visibility tab to preserve signals for waveform inspection.</figcaption>
+    </figure>
+
+6.  Click **OK**, then **OK** again to load the testbench.
+
+See [Advanced QuestaSim Use]({% link software/questa/questa-advanced-use.md %}) for command-line launches and parameter overrides.
 
 ### Display the Signals
 
