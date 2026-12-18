@@ -17,11 +17,17 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 <p><mark style="background-color: #ff0; color: #000;"><strong>Do not use spaces anywhere in the full Quartus project path. This includes every parent folder and the project folder itself. Use only letters, numbers, and underscores in folder names.</strong></mark></p>
 
 1. Use [SimpleLogic.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/SimpleLogic.sv) and [top_level.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/top_level.sv) from your Lab 0 repository. Keep them in a lab folder such as `C:\Digital_Design\Lab0`. The `top_level.sv` wrapper gives the DE10-Lite switch and LED pins descriptive port names, connecting `sw[0]` through `sw[3]` to the `SimpleLogic` inputs `A` through `D`, respectively, and routing output `Z` to `leds[0]`.
+
+   <figure>
+     <img src="images/lab0-board-signal-mapping.png" alt="Four slide switches, SW0 through SW3, connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to the red LED labeled LEDR0.">
+     <figcaption><strong>Figure 1a.</strong> Signal paths between the DE10-Lite switches and LED, top_level.sv, and SimpleLogic.sv.</figcaption>
+   </figure>
+
 2. Open Quartus Prime Lite and select **File → New Project Wizard**. Use the lab folder as the working directory, `Lab0` as the project name, and `top_level` as the top-level entity.
 
    <figure>
      <img src="images/quartus-project-directory.png" alt="Quartus New Project Wizard showing the Lab0 project and top_level entity">
-     <figcaption><strong>Figure 1.</strong> Set the project directory, project name, and top-level entity.</figcaption>
+     <figcaption><strong>Figure 1b.</strong> Set the project directory, project name, and top-level entity.</figcaption>
    </figure>
 
 3. Select **Empty project**. On **Add Files**, add `SimpleLogic.sv` and `top_level.sv`. If you need to set the file type manually, choose **SystemVerilog HDL File** for both files. To add them later, use **Project → Add/Remove Files in Project**.
@@ -33,7 +39,7 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
 4. On **Family, Device & Board Settings**, open the **Board** tab, select **MAX 10 DE10 - Lite**, and clear **Create top-level design file**. The supplied wrapper connects the design to the board's switches and LEDs.
 
-<figure>
+<figure style="width: 60%; margin: 1rem 0;">
   <div style="position: relative;">
     <img src="images/board-selection.png" width="792" height="645" style="display: block; width: 100%; height: auto;" alt="MAX 10 DE10-Lite board settings with Create top-level design file unchecked">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 78.8% 75% 17.2% 2.4%; border: 3px solid #d00000; pointer-events: none;"></span>
@@ -90,14 +96,16 @@ Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to e
 
 <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
   <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <div style="position: relative;">
-      <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
-      <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+    <div style="aspect-ratio: 921 / 635; display: flex; align-items: center;">
+      <div style="position: relative; width: 100%;">
+        <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
+        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+      </div>
     </div>
     <figcaption><strong>Figure 7a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
   </figure>
   <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <img src="images/quartus-rtl-viewer-simplelogic.png" style="display: block; width: 100%; height: auto;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
+    <img src="images/quartus-rtl-viewer-simplelogic.png" width="921" height="635" style="display: block; width: 100%; height: auto;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
     <figcaption><strong>Figure 7b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
   </figure>
 </div>
@@ -105,11 +113,6 @@ Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to e
 ## Assign the board pins
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.
-
-<figure>
-  <img src="images/lab0-board-signal-mapping.png" alt="SW0 through SW3 connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to LEDR0.">
-  <figcaption>Lab 0 signal paths between the DE10-Lite, the top-level ports, and SimpleLogic.</figcaption>
-</figure>
 
 Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
 
