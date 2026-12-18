@@ -19,22 +19,22 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 1. Use [SimpleLogic.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/SimpleLogic.sv) and [top_level.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/top_level.sv) from your Lab 0 repository. Keep them in a lab folder such as `C:\Digital_Design\Lab0`. The `top_level.sv` wrapper gives the DE10-Lite switch and LED pins descriptive port names, connecting `sw[0]` through `sw[3]` to the `SimpleLogic` inputs `A` through `D`, respectively, and routing output `Z` to `leds[0]`.
 
    <figure>
-     <img src="images/lab0-board-signal-mapping.png" alt="Four slide switches, SW0 through SW3, connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to the red LED labeled LEDR0.">
-     <figcaption><strong>Figure 1a.</strong> Signal paths between the DE10-Lite switches and LED, top_level.sv, and SimpleLogic.sv.</figcaption>
+     <img src="images/lab0-switch-led-mapping.png" alt="Four slide switches, SW0 through SW3, connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to the red LED labeled LEDR0.">
+     <figcaption><strong>Figure 1.</strong> Signal paths between the DE10-Lite switches and LED, top_level.sv, and SimpleLogic.sv.</figcaption>
    </figure>
 
 2. Open Quartus Prime Lite and select **File → New Project Wizard**. Use the lab folder as the working directory, `Lab0` as the project name, and `top_level` as the top-level entity.
 
-   <figure>
-     <img src="images/quartus-project-directory.png" alt="Quartus New Project Wizard showing the Lab0 project and top_level entity">
-     <figcaption><strong>Figure 1b.</strong> Set the project directory, project name, and top-level entity.</figcaption>
+   <figure style="width: 70%; margin: 1rem 0;">
+     <img src="images/quartus-project-directory.png" style="display: block; width: 100%; height: auto;" alt="Quartus New Project Wizard showing the Lab0 project and top_level entity">
+     <figcaption><strong>Figure 2.</strong> Set the project directory, project name, and top-level entity.</figcaption>
    </figure>
 
 3. Select **Empty project**. On **Add Files**, add `SimpleLogic.sv` and `top_level.sv`. If you need to set the file type manually, choose **SystemVerilog HDL File** for both files. To add them later, use **Project → Add/Remove Files in Project**.
 
    <figure>
      <img src="images/quartus-add-systemverilog-files.png" alt="Quartus Add Files page listing top_level.sv and SimpleLogic.sv as SystemVerilog HDL File">
-     <figcaption><strong>Figure 2.</strong> Add both source files as SystemVerilog HDL files.</figcaption>
+     <figcaption><strong>Figure 3.</strong> Add both source files as SystemVerilog HDL files.</figcaption>
    </figure>
 
 4. On **Family, Device & Board Settings**, open the **Board** tab, select **MAX 10 DE10 - Lite**, and clear **Create top-level design file**. The supplied wrapper connects the design to the board's switches and LEDs.
@@ -44,7 +44,7 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
     <img src="images/board-selection.png" width="792" height="645" style="display: block; width: 100%; height: auto;" alt="MAX 10 DE10-Lite board settings with Create top-level design file unchecked">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 78.8% 75% 17.2% 2.4%; border: 3px solid #d00000; pointer-events: none;"></span>
   </div>
-  <figcaption><strong>Figure 3.</strong> Select the MAX 10 DE10-Lite board and leave Create top-level design file unchecked.</figcaption>
+  <figcaption><strong>Figure 4.</strong> Select the MAX 10 DE10-Lite board and leave Create top-level design file unchecked.</figcaption>
 </figure>
 
 ## Set up the EDA simulation tool
@@ -60,7 +60,7 @@ For an existing project, open **Assignments → Settings → EDA Tool Settings �
     <img src="images/eda-simulation-settings.png" width="804" height="656" style="display: block; width: 100%; height: auto;" alt="Quartus EDA Tool Settings with QuestaSim and SystemVerilog HDL boxed in red in the Simulation row">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.4% 47.3% 66.2% 17.8%; border: 3px solid #d00000; pointer-events: none;"></span>
   </div>
-  <figcaption><strong>Figure 4.</strong> Select QuestaSim and SystemVerilog HDL in the Simulation row.</figcaption>
+  <figcaption><strong>Figure 5.</strong> Select QuestaSim and SystemVerilog HDL in the Simulation row.</figcaption>
 </figure>
 
 ## Compile the design
@@ -72,7 +72,7 @@ In the **Project Navigator**, select **Files**. Right-click `top_level.sv` and c
     <img src="images/quartus-set-top-level-entity.png" width="1129" height="748" style="display: block; width: 100%; height: auto;" alt="Quartus Project Navigator in Files view with the Set as Top-Level Entity command outlined in red">
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 29.8% 67% 66.4% 5.7%; border: 3px solid #d00000; pointer-events: none;"></span>
   </div>
-  <figcaption><strong>Figure 5.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
+  <figcaption><strong>Figure 6.</strong> Set top_level.sv as the top-level entity before compiling.</figcaption>
 </figure>
 
 Select **Processing → Start Compilation**. Review **Compilation Report → Flow Summary** and the Messages pane. Resolve errors and investigate warnings about the top-level entity, pin assignments, or electrical settings before programming.
@@ -83,7 +83,7 @@ Select **Processing → Start Compilation**. Review **Compilation Report → Flo
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 4.3% 76.8% 92.5% 18.1%; border: 3px solid #d00000; pointer-events: none;"></span>
     <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 43.3% 87.2% 53.7% 4.5%; border: 3px solid #d00000; pointer-events: none;"></span>
   </div>
-  <figcaption><strong>Figure 6.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
+  <figcaption><strong>Figure 7.</strong> Successful Lab 0 compilation in the Quartus Flow Summary.</figcaption>
 </figure>
 
 ## View the design in RTL Viewer
@@ -96,17 +96,15 @@ Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to e
 
 <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
   <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <div style="aspect-ratio: 921 / 635; display: flex; align-items: center;">
-      <div style="position: relative; width: 100%;">
-        <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
-        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
-      </div>
+    <div style="position: relative;">
+      <img src="images/quartus-rtl-viewer.png" width="1379" height="747" style="display: block; width: 100%; height: auto;" alt="Quartus with RTL Viewer outlined in red in the Tasks pane and the SimpleLogic instance connected to the switch inputs and LED output">
+      <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 67.2% 84% 29.3% 8.5%; border: 3px solid #d00000; pointer-events: none;"></span>
     </div>
-    <figcaption><strong>Figure 7a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
+    <figcaption><strong>Figure 8a.</strong> RTL Viewer in the Tasks pane and the top-level Lab 0 schematic.</figcaption>
   </figure>
   <figure style="flex: 1 1 260px; min-width: 0; margin: 0;">
-    <img src="images/quartus-rtl-viewer-simplelogic.png" width="921" height="635" style="display: block; width: 100%; height: auto;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
-    <figcaption><strong>Figure 7b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
+    <img src="images/quartus-rtl-viewer-simplelogic.png" width="921" height="635" style="display: block; width: 100%; height: auto; aspect-ratio: 1379 / 747; object-fit: cover; object-position: top;" alt="Quartus RTL Viewer showing the expanded SimpleLogic circuit and the gates that drive Z">
+    <figcaption><strong>Figure 8b.</strong> Gate schematic inside the expanded SimpleLogic block.</figcaption>
   </figure>
 </div>
 
@@ -114,41 +112,43 @@ Click the **+** in the upper-left corner of the `SimpleLogic:circuit` block to e
 
 Quartus can route a design’s inputs and outputs to many FPGA pins. On the DE10-Lite, the board’s wiring determines which physical pin connects to each switch or LED. Pin Planner tells Quartus which of those physical pins to connect to each port in your design. For example, routing `sw[0]` to SW0 lets that switch drive input `A` through `top_level.sv`.
 
-Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
+1. Open **Assignments → Pin Planner** after the first compile. The upper pane shows the FPGA package, and the lower pane lists the pins and design nodes. Drag the divider upward to make more room for the table.
 
-<figure>
-  <img src="images/pin-planner-overview.png" alt="Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider">
-  <figcaption><strong>Figure 8.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
-</figure>
+   <figure>
+     <img src="images/pin-planner-overview.png" alt="Quartus Pin Planner showing the FPGA package above the pin assignment table, with an arrow pointing to the divider">
+     <figcaption><strong>Figure 9.</strong> The Pin Planner shows the FPGA package and the pin assignment table.</figcaption>
+   </figure>
 
-- **Node Name** is the port name or bus bit from `top_level.sv`. Match its spelling, case, and index exactly so Quartus applies the assignment to the intended signal.
-- **Direction** comes from the SystemVerilog port declaration. The `sw` bits are inputs and `leds[0]` is an output.
-- **Location** is the physical FPGA package pin to enter. **Fitter Location** reports the pin Quartus used during compilation. Enter your assignment in **Location**.
-- **I/O Standard** is the electrical signaling standard specified by the board manual.
+2. Find the switch and LED rows and identify the assignment columns.
 
-<figure>
-  <div style="position: relative;">
-    <img src="images/quartus-lab0-pin-locations.png" width="1106" height="861" style="display: block; width: 100%; height: auto;" alt="Quartus Pin Planner with a red box around the blank Location cells for leds[0] and sw[3] through sw[0]">
-    <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 69.9% 63.3% 18.9% 27.5%; border: 3px solid #d00000; pointer-events: none;"></span>
-  </div>
-  <figcaption><strong>Figure 9.</strong> Enter the five Lab 0 pin assignments in the boxed Location cells.</figcaption>
-</figure>
+   - **Node Name** is the port name or bus bit from `top_level.sv`. Match its spelling, case, and index exactly so Quartus applies the assignment to the intended signal.
+   - **Direction** comes from the SystemVerilog port declaration. The `sw` bits are inputs and `leds[0]` is an output.
+   - **Location** is the physical FPGA package pin to enter. **Fitter Location** reports the pin Quartus used during compilation. Enter your assignment in **Location**.
+   - **I/O Standard** is the electrical signaling standard specified by the board manual.
 
-You can also open the drop-down list in a **Location** cell and scroll to find the FPGA pin name.
+   <figure>
+     <div style="position: relative;">
+       <img src="images/quartus-lab0-pin-locations.png" width="1106" height="861" style="display: block; width: 100%; height: auto;" alt="Quartus Pin Planner with a red box around the blank Location cells for leds[0] and sw[3] through sw[0]">
+       <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 69.9% 63.3% 18.9% 27.5%; border: 3px solid #d00000; pointer-events: none;"></span>
+     </div>
+     <figcaption><strong>Figure 10.</strong> Enter the five Lab 0 pin assignments in the boxed Location cells.</figcaption>
+   </figure>
 
-Enter the SW0 assignment below, then look up the remaining locations.
+   You can also open the drop-down list in a **Location** cell and scroll to find the FPGA pin name.
 
-| Board signal | Node Name | Location | I/O Standard |
-| --- | --- | --- | --- |
-| SW0 | `sw[0]` | `PIN_C10` | 3.3-V LVTTL |
-| SW1 | `sw[1]` | Look up in documentation | 3.3-V LVTTL |
-| SW2 | `sw[2]` | Look up in documentation | 3.3-V LVTTL |
-| SW3 | `sw[3]` | Look up in documentation | 3.3-V LVTTL |
-| LEDR0 | `leds[0]` | Look up in documentation | 3.3-V LVTTL |
+3. Enter the SW0 assignment below, then look up the remaining locations.
 
-Look up the missing **Location** values in the copy of the [Terasic DE10-Lite User Manual](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/DE10-Lite_User_Manual.pdf) included with Lab 0. Use Table 3-4 on printed page 26 for the switches and Table 3-5 on printed page 27 for the LED. Enter each FPGA pin in the **Location** field for its corresponding node.
+   | Board signal | Node Name | Location | I/O Standard |
+   | --- | --- | --- | --- |
+   | SW0 | `sw[0]` | `PIN_C10` | 3.3-V LVTTL |
+   | SW1 | `sw[1]` | Look up in documentation | 3.3-V LVTTL |
+   | SW2 | `sw[2]` | Look up in documentation | 3.3-V LVTTL |
+   | SW3 | `sw[3]` | Look up in documentation | 3.3-V LVTTL |
+   | LEDR0 | `leds[0]` | Look up in documentation | 3.3-V LVTTL |
 
-After entering the assignments, recompile before programming so Quartus fits the design to the selected pins. After compilation, verify that **Fitter Location** matches **Location** for all five nodes.
+   Look up the missing **Location** values in the copy of the [Terasic DE10-Lite User Manual](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/DE10-Lite_User_Manual.pdf) included with Lab 0. Use Table 3-4 on printed page 26 for the switches and Table 3-5 on printed page 27 for the LED. Enter each FPGA pin in the **Location** field for its corresponding node.
+
+4. After entering the assignments, recompile before programming so Quartus fits the design to the selected pins. After compilation, verify that **Fitter Location** matches **Location** for all five nodes.
 
 ### Reuse pin assignments in another lab
 
@@ -158,17 +158,17 @@ After entering the assignments, recompile before programming so Quartus fits the
 
 <figure>
   <img src="images/tools-tcl-scripts.png" alt="Quartus Tools menu with Tcl Scripts highlighted">
-  <figcaption><strong>Figure 10.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
+  <figcaption><strong>Figure 11.</strong> Open Tcl Scripts from the Tools menu.</figcaption>
 </figure>
 
 <figure>
   <img src="images/tcl-scripts.png" alt="Quartus Tcl Scripts dialog with the Add to Project and Run controls">
-  <figcaption><strong>Figure 11.</strong> Add the pin assignment script to the project and run it.</figcaption>
+  <figcaption><strong>Figure 12.</strong> Add the pin assignment script to the project and run it.</figcaption>
 </figure>
 
 <figure>
   <img src="images/tcl-script-executed.png" alt="Quartus confirmation dialog reporting that the Tcl script executed">
-  <figcaption><strong>Figure 12.</strong> Quartus confirms that the Tcl script ran.</figcaption>
+  <figcaption><strong>Figure 13.</strong> Quartus confirms that the Tcl script ran.</figcaption>
 </figure>
 
 *After Quartus confirms that your script ran, check the imported assignments in Pin Planner.*
@@ -185,7 +185,7 @@ After entering the assignments, recompile before programming so Quartus fits the
        <img src="images/quartus-lab0-open-programmer.png" width="1381" height="750" style="display: block; width: 100%; height: auto;" alt="Quartus with Programmer selected in the Tools menu and the Programmer toolbar icon outlined in red">
        <span aria-hidden="true" style="position: absolute; box-sizing: border-box; inset: 9.1% 44.5% 87% 53.6%; border: 3px solid #d00000; pointer-events: none;"></span>
      </div>
-     <figcaption><strong>Figure 13.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
+     <figcaption><strong>Figure 14.</strong> Open Programmer from the Tools menu or the toolbar.</figcaption>
    </figure>
 
 3. Click **Hardware Setup**, select **USB-Blaster [USB-x]**, and use **JTAG** mode. If USB-Blaster is missing, check the USB connection and install the driver from the Quartus installation directory. [Altera USB-Blaster driver instructions](https://docs.altera.com/r/docs/683076/current/altera-fpga-download-cable-user-guide/installing-the-altera-fpga-download-cable-driver-on-windows)
@@ -194,5 +194,5 @@ After entering the assignments, recompile before programming so Quartus fits the
 
 <figure>
   <img src="images/programmer.png" alt="Quartus Programmer with USB-Blaster, JTAG mode, Lab0.sof, and Program/Configure selected">
-  <figcaption><strong>Figure 14.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
+  <figcaption><strong>Figure 15.</strong> Programmer with USB-Blaster, JTAG mode, and Lab0.sof selected.</figcaption>
 </figure>
