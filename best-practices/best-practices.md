@@ -44,6 +44,16 @@ A modern editor can provide useful features such as:
 
 You can still use Questa for compilation and simulation and Quartus for synthesis and implementation.
 
+## Install VS Code and its extensions
+
+1. Download the installer for your operating system from the [official VS Code download page](https://code.visualstudio.com/download) and install VS Code.
+2. Open VS Code and select **View → Extensions**. Search for `mshr-h.VerilogHDL` and install the **Verilog-HDL/SystemVerilog** extension for Lab 0. [Visual Studio Marketplace listing](https://marketplace.visualstudio.com/items?itemName=mshr-h.VerilogHDL)
+3. If you want to open lab PDFs in VS Code, search for `tomoki1207.pdf` and install **vscode-pdf**. [Visual Studio Marketplace listing](https://marketplace.visualstudio.com/items?itemName=tomoki1207.pdf)
+
+If you already have Claude Code or Codex installed, open it from a terminal on the computer where you want to use VS Code and paste this prompt.
+
+> Install Visual Studio Code on this computer if needed, then install the extensions `mshr-h.VerilogHDL` and `tomoki1207.pdf`. Verify that both extensions are installed.
+
 ## Recommended VS Code Extensions
 
 ### HDL language support

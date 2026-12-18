@@ -16,9 +16,9 @@ Before starting, [install Quartus Prime Lite with MAX 10 device support]({% link
 
 <p><mark style="background-color: #ff0; color: #000;"><strong>Do not use spaces anywhere in the full Quartus project path. This includes every parent folder and the project folder itself. Use only letters, numbers, and underscores in folder names.</strong></mark></p>
 
-1. Use [SimpleLogic.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/SimpleLogic.sv) and [top_level.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/top_level.sv) from your Lab 0 repository. Keep them in a lab folder such as `C:\Digital_Design\Lab0`. The `top_level.sv` wrapper gives the DE10-Lite switch and LED pins descriptive port names, connecting `sw[0]` through `sw[3]` to the `SimpleLogic` inputs `A` through `D`, respectively, and routing output `Z` to `leds[0]`.
+1. Use [SimpleLogic.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/SimpleLogic.sv) and [top_level.sv](https://github.com/EEL4712-Digital-Design/lab0-main/blob/main/top_level.sv) from your Lab 0 repository. Keep them in a lab folder such as `C:\Digital_Design\Lab0`. The `top_level.sv` wrapper gives the DE10-Lite switch and LED pins descriptive port names, connecting `sw[0]` through `sw[3]` to the `SimpleLogic` inputs `A` through `D`, respectively, and routing output `Z` to `leds[0]`. [Figure 1](#lab0-signal-paths) shows these connections.
 
-   <figure>
+   <figure id="lab0-signal-paths">
      <img src="images/lab0-switch-led-mapping.png" alt="Four slide switches, SW0 through SW3, connect through sw[0] through sw[3] to inputs A, B, C, and D, respectively. Output Z connects through leds[0] to the red LED labeled LEDR0.">
      <figcaption><strong>Figure 1.</strong> Signal paths between the DE10-Lite switches and LED, top_level.sv, and SimpleLogic.sv.</figcaption>
    </figure>
